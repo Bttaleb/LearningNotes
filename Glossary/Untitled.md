@@ -68,3 +68,7 @@ june-july 2026 for may 2027
 1/2 months for interview
 
 feb-mar -> bonuses are paid
+
+1. 1:1 coach in your seat
+2. 12 week structured roadmap
+3. flagship project sprint
