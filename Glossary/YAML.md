@@ -26,6 +26,11 @@ Ticket `#1`: build system
 5. Which flag makes warnings fail the build?
 	`COMPILE_WARNING_AS_ERROR`
 6. Sort into `CMakeLists.txt` or `CMakePresets.json`
-	`CMakeLists`[]
-	`CMakePresets.json`:
-	compiler choice -> `CMAKE_GENERATOR_TOOLSET`variable requires 
+	`CMakeLists` (Project Requirements):
+	*C++ standard* -> source code relies on specific language features, every build must enforce the same minimum
+	*Warning flags* -> Code-quality rules belong to your project targets so every developer and CI build checks for the same potential bugs
+	`CMakePresets.json`(Build & Environment Choices):
+	*compiler choice* -> `CMAKE_GENERATOR_TOOLSET`variable requires files to be saved as a .json, CMake must know which compiler to use before reading `CMakeLists.txt`
+	*build type* -> switching between `Debug` and `Release` is a build-config choice, not property of source code
+7. What is `CMakeCache.txt`, where is it created, and why is it the wrong place to author settings?
+	When CMake is first run in an empty build tree, it creates `CMakeCache.txt` and populates it with customizable settings for the project. May be used to specify files from which to load cache entries before first pass through project's CMake listfiles (loaded entries take priority over proj. default value). Since this file has priority, access and modification of this file allows for unwanted behavior in your program
