@@ -20,4 +20,12 @@ Ticket `#1`: build system
 2. Whats the difference between single-config and multi-config generators? Which one is default on Linux, and which on macOS?
 	Single-config setups use `CMAKE_BUILD_TYPE`, while multi-config ignore and select configurations during the build step, both are single-config
 3. How do you require C++20 in `CMakeLists.txt` without hard-coding `-std=c++20` as a raw flag?
-	
+	choose c++ standard: `set(CMAKE_CXX_STANDARD 20)`, should probably let the user know that there may be a silent fallback if they build on their system
+4. Where do the warning flags go so they apply to your targets, and why on targets rather than globally?
+	`target_compile_options()`, prevents strict rules from breaking third-party dependencies and gives you control over individual parts of your codebase 
+5. Which flag makes warnings fail the build?
+	`COMPILE_WARNING_AS_ERROR`
+6. Sort into `CMakeLists.txt` or `CMakePresets.json`
+	`CMakeLists`[]
+	`CMakePresets.json`:
+	compiler choice -> `CMAKE_GENERATOR_TOOLSET`variable requires 
