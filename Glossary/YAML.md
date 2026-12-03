@@ -13,3 +13,11 @@ supports two ways to refer to the file type
 1. .yaml
 2. .yml
 
+## How the hell do i configure this thing
+Ticket `#1`: build system
+1. Which variables sets the build type, and what do you get if you leave it unset with a single-config generator??
+	CMAKE_BUILD_TYPE. Left unset, CMake compiles the code with *no optimization flags (-O0) & debug symbols (-g)*
+2. Whats the difference between single-config and multi-config generators? Which one is default on Linux, and which on macOS?
+	Single-config setups use `CMAKE_BUILD_TYPE`, while multi-config ignore and select configurations during the build step, both are single-config
+3. How do you require C++20 in `CMakeLists.txt` without hard-coding `-std=c++20` as a raw flag?
+	

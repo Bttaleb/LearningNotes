@@ -15,4 +15,3 @@ Github actions are automated scripts that GitHub runs on its own servers when so
 - checking every pull request before it can merge into main
 The parts:
 - workflow: [[YAML]] file
-Check what versio
