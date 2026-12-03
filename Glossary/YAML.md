@@ -16,11 +16,11 @@ supports two ways to refer to the file type
 ## How the hell do i configure this thing
 Ticket `#1`: build system
 1. Which variables sets the build type, and what do you get if you leave it unset with a single-config generator??
-	CMAKE_BUILD_TYPE. Left unset, CMake compiles the code with *no optimization flags (-O0) & debug symbols (-g)*
+	CMAKE_BUILD_TYPE. Left unset, CMake adds no build-type flags at all: no optimization and no debug symbols
 2. Whats the difference between single-config and multi-config generators? Which one is default on Linux, and which on macOS?
 	Single-config setups use `CMAKE_BUILD_TYPE`, while multi-config ignore and select configurations during the build step, both are single-config
 3. How do you require C++20 in `CMakeLists.txt` without hard-coding `-std=c++20` as a raw flag?
-	choose c++ standard: `set(CMAKE_CXX_STANDARD 20)`, should probably let the user know that there may be a silent fallback if they build on their system
+	choose c++ standard: `set(CMAKE_CXX_STANDARD_REQUIRED 20)`, should probably let the user know that there may be a silent fallback if they build on their system
 4. Where do the warning flags go so they apply to your targets, and why on targets rather than globally?
 	`target_compile_options()`, prevents strict rules from breaking third-party dependencies and gives you control over individual parts of your codebase 
 5. Which flag makes warnings fail the build?
