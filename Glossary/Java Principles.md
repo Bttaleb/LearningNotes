@@ -4,6 +4,7 @@ aliases: []
 source: ""
 description: ""
 ---
+## **OOP**
 ## Encapsulation
 What if we wanted to make a class (blueprint/template used to create objects) to represent an inventory system
 - the inventory holds items
@@ -64,7 +65,7 @@ public class Inventory {
 What's an ArrayList?
 - a collection (specialized subset of non-primitive data types)
 
-## Primitive vs Non-primitive data types
+### Primitive vs Non-primitive data types
 Primitive - store simple, single values in direct memory
 
 | Whole Numbers | Decimal Numbers | Single Character | True/False |
@@ -112,3 +113,58 @@ public class Fruit extends Item {
 	Fruit fruit = new Fruit("Fuji", "Apple", 20);
 	inventory.addItem(fruit);
 ```
+
+## SOLID
+**S**ingle Responsibility Principle
+"A class should have one, and only one, responsibility and reason to change"
+```js
+public class Video {
+	private String title;
+	private int time;
+	private int likes;
+	private int views;
+	
+	// method 1: calculate total hours video was played
+	public double getNumberOfHoursPlayed() { 
+		return (time / 3600.0) * views; 
+		// deals only with & directly with it's fields
+	}
+	
+	// method 2: open a connection to, and save video to database
+	public void persist() throws SQLException {
+		String url = "someurl//localhost:3666";
+		Connection conn = DriverManager.getConnection(url, "root", "");
+		Statement stmt = conn.createStatement();
+		String sql = "INSERT INTO Video (Title, Time, Likes, Views) Values (" +               title + "," + time + "," + likes + "," + views + ",");
+		stmt.executeUpdate(sql);
+	} // this code deals with more than just the Video class' fields
+	// so we should move it to a separate class that handles data queries such          as uploads
+}
+```
+New Version
+```js
+public class Video {
+public class Video {
+	private String title;
+	private int time;
+	private int likes;
+	private int views;
+	public double getNumberOfHoursPlayed() { // a video knows how many hours its                                                  been played
+		return (time / 3600.0) * views; 
+	}
+}
+public class UploadVideo { // video shouldn't know how it's uploaded to the db
+	public void persist() throws SQLException {
+		String url = "someurl//localhost:3666";
+		Connection conn = DriverManager.getConnection(url, "root", "");
+		Statement stmt = conn.createStatement();
+		String sql = "INSERT INTO Video (Title, Time, Likes, Views) Values (" +               title + "," + time + "," + likes + "," + views + ",");
+		stmt.executeUpdate(sql);
+	}
+}
+```
+In this way, we've separated the Video class from what a video is responsible for and what is done with videos
+We can also decide to extract the `url` and `conn` objects to a separate class that defines a connection for other purposes
+
+**O**pen Closed Principle
+A class should be open for extension, but closed for modification
