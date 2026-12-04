@@ -43,4 +43,9 @@ The problem with this simple approach might be:
 ## Handling Problem 1
 Goal: Direct Execution, requires running programs natively on hardware CPU
 What if the process wishes to perform a restricted operation (issuing I/O request to disk, gaining access to more system resources)
+**We need to be able to perform restricted operations**, without giving the process complete control over the system (OS & hardware need to work together)
+
+## Side notes
+How does the OS know that the call is a system call?
+a *procedure* call had a hidden [[trap instruction]] within
 
