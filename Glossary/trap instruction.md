@@ -5,7 +5,7 @@ source: ""
 description: ""
 ---
 ## define
-a processor instruction (or hardware-triggered event) that forces the CPU to switch from  *unprivileged* user mode to *privileged* kernel mode so OS can safely run protected code or handle an event
+a processor instruction (or hardware-triggered event) that forces the CPU to switch from  *unprivileged* user mode to *privileged* [[kernel]] mode so OS can safely run protected code or handle an event
 
 ## *when* traps happen
 system calls
