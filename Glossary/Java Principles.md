@@ -315,7 +315,7 @@ public class Video
 	}
 }
 public class PremiumVideo
-	implements IAdsActions {
+	implements IVideoActions {
 	@Override
 	public double getNumberOfHoursPlayed() {
 		...
@@ -364,3 +364,6 @@ adService.calculateEarnings(myVideo); // Runs AdCalculator's math
 Service sponsorService = new Service(new SponsorService());
 sponsorService.calculateEarnings(myVideo);
 ```
+
+### Thinking in abstractions
+Start by describing *what* you code needs to *do* (verb/)
