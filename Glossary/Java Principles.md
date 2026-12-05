@@ -207,7 +207,8 @@ public class EarningCalculator {
 }
 ```
 
-The comment suggest that instead of using this approach, we should just create a class for each (new) category, instead of one master class for all categories
+The comment suggest that instead of using this approach, we should just create a class for each (new) category, instead of one master class for all categories.
+- inherently *decoupling* the caller from the calculator classes
 ```cpp
 public class EducationalEarningsCalculator implements IEarningsCalculator {
 	@Override
@@ -231,3 +232,22 @@ public interface IEarningsCalculator {
 	double calculateEarnings(Video video);
 }
 ```
+We declare an interface to define a *shared contract* for calculating video earnings.
+- each category now encapsulates its own payout logic in a separate class
+- classes are now CLOSED for modification but OPEN for extension
+
+**L**iskov Substitution Principle
+"Subtypes should be replaceable by their base types"
+- think twice before using inheritance (shouldn't be extended based off the fact that they share something in common)
+```js
+public class Video {
+	//...
+	public double getNumberOfViews(Video video) {
+		return (time / 3600) * views;
+	}
+	public void playRandomAd() throws Exception {
+		//play an add
+	}
+```
+What if we had a "premium video" where we don't want to throw an ad?
+We define a NEW class `VideoManager`, where every video is managed by 
