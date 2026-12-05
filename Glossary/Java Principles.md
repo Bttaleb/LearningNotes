@@ -168,3 +168,66 @@ We can also decide to extract the `url` and `conn` objects to a separate class t
 
 **O**pen Closed Principle
 A class should be open for extension, but closed for modification
+- be able to extend a classes behavior without being able to modify it
+```js
+public class Video {
+	private String title;
+	private int time;
+	private int likes;
+	private int views;
+	public double getNumberOfHoursPlayed() {
+		return (time / 3600.0) * views; 
+	}
+	enum Category {
+		GAMING, EDUCATIONAL, ENTERTAINMENT;
+	}
+}
+```
+
+If we wanted to be able to calculate a video's earnings based on it's respective category, we'd CREATE a class solely to do so
+```cpp
+public class EarningCalculator {
+	public double calculateEarnings(Video video) {
+		return switch (video.getCategory()) {
+			case EDUCATIONAL -> calculateEducationalEarnings(video);
+			case GAMING -> calculateGamingEarnings(video);
+			case ENTERTAINMENT -> calculateEntertainmentEarnings(video);
+			// what if we later wanted to add a sports category? we'd have to                   come back and always change the code, hence open for extension,                  closed for modification
+		};
+	}
+	private double calculateEducationalEarnings(Video video) {
+		return video.getLikes() * 0.013 + video.getViews() * 0.013;
+	}
+	private double calculateGamingEarnings(Video video) {
+		return video.getLikes() * 0.012 + video.getViews() * 0.012;
+	}
+	private double calculateEntertainmentEarnings(Video video) {
+		return video.getLikes() * 0.011 + video.getViews() * 0.011;
+	}
+}
+```
+
+The comment suggest that instead of using this approach, we should just create a class for each (new) category, instead of one master class for all categories
+```cpp
+public class EducationalEarningsCalculator implements IEarningsCalculator {
+	@Override
+	public double calculateEarnings(Video video) {
+		return video.getLikes() * 0.013 + video.getViews() * 0.013;
+	}
+}
+public class GamingEarningsCalculator implements IEarningsCalculator {
+	@Override
+	public double calculateEarnings(Video video) {
+		return video.getLikes() * 0.012 + video.getViews() * 0.012;
+	}
+}
+public class EntertainmentEarningsCalculator implements IEarningsCalculator {
+	@Override
+	public double calculateEarnings(Video video) {
+		return video.getLikes() * 0.011 + video.getViews() * 0.011;
+	}
+}
+public interface IEarningsCalculator {
+	double calculateEarnings(Video video);
+}
+```
