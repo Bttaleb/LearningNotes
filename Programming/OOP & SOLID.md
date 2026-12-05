@@ -127,6 +127,20 @@ public class Combo Extends MenuItem {
 Building a larger object by combining other objects that have their own responsibilities
 	**Insight**: *Inheritance* describes a "IS-A" relationship: a pizza IS-A MenuItem. *Composition* describes a "HAS-A" relationship: a family combo "HAS-A" pizza, drink, etc.
 
+## Polymorphism
+"Same operation, different behavior"
+We want to print a receipt of the customers total
+The naive approach is to check the item's type then apply a specific pricing rule, but what if we have multiple different bottled drinks, meal deals, or seasonal items?
+**Problem**: every new type means another new condition to add to the receipt, the app keeps growing and the same logic becomes harder to maintain
+**Solution**: Have the receipt ask each item for its price, and each item calculates its own price in accordance to their rules
+
+| Receipt       | `calculate_price`              |
+| ------------- | ------------------------------ |
+| Pepperoni (L) | Size Rule<br>L -> $17          |
+| Cola 500 ml   | Volume Rule<br>500 ml -> $3    |
+| Family Combo  | Bundle Rule<br>$45 - $6 -> $39 |
+| Total         | $59                            |
+The receipt doesn't need to understand every calculation, only that each item PROVIDES each operation it needs
 ## SOLID
 ### **S**ingle Responsibility Principle
 "A class should have one, and only one, responsibility and reason to change"
