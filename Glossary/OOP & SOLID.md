@@ -20,8 +20,62 @@ Order # 1401 might include
 - total price: $33.0
 - payment status: unpaid
 
-To be able to keep order detail separate without having one order affecting another, we'll group
+To be able to keep order detail separate without having one order affecting another, we'll group related information and operations that work with it into *one* unit; an **object**
 
+sams_order object might look like:
+
+| state            | behavior            |
+| ---------------- | ------------------- |
+| `items`          | `add_item()`        |
+| `quantities`     | `calculate_total()` |
+| `total`          | `cancel()`          |
+| `payment_status` |                     |
+
+the information (state) an object holds includes:
+- properties, fields, or attributes
+the operations (behavior) it provides are called:
+- methods
+
+Our order object holds the details of a customer's order, but we can't define a completely different structure every time a customer places an order. What should we do?
+- create the form once, fill out a new copy every time a customer orders
+This *reusable* descriptions is called a class
+- defines the structure and behavior objects of type can have
+Our order class describes what our order should contain & what operations it should support
+```
+[class Order]
+items
+quantities          structure
+total
+payment_status
+_______________
+add_item()           behavior
+calculate_total()
+cancel()
+```
+The class is the *template*, each object is an individual instance created from it
+
+We can use an *initialization mechanism* to fill our a **new** order's starting information. This is so we can initialize our new object's state
+	**insight**: the class defines how our new order object is setup so we don't have to repeat that logic every time (consistent way to create orders)
+
+Our *menu screen*, *checkout*, *order history*, *discounts* all work with the same order objects (**BAD**)
+**Problem**: Our design makes mistakes too easy to introduce (bug: discounts might end up setting payment status to "paid" before customer actually pays) 
+**Solution**: We need the order to control the rules governing its own state
+- instead of letting other parts of the app change its payment status freely; the order should *provide* the operation that handles the transition to `paid`, which only succeeds after the payment system confirms a customer `paid`
+```java
+public class Order {
+	private String paymentStatus = "unpaid";
+	private List<Integer> quantities = new ArrayList<>();
+	// method 1: instead of letting outside code reach in a overwrite order.paymentStatus = "paid", Order class owns the rule that validates the state
+	public void markPaid(boolean confirmed) {
+		if (confirmed) {
+			this.paymentStatus = "paid";
+		}
+	}
+	public void setQuantity(int i, int qty) {
+		if (qty > )
+	}
+}
+```
 
 ## SOLID
 ### **S**ingle Responsibility Principle
