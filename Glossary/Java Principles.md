@@ -117,7 +117,7 @@ public class Fruit extends Item {
 ## SOLID
 ### **S**ingle Responsibility Principle
 "A class should have one, and only one, responsibility and reason to change"
-```js
+```java
 public class Video {
 	private String title;
 	private int time;
@@ -142,7 +142,7 @@ public class Video {
 }
 ```
 New Version
-```js
+```java
 public class Video {
 public class Video {
 	private String title;
@@ -163,13 +163,13 @@ public class UploadVideo { // video shouldn't know how it's uploaded to the db
 	}
 }
 ```
-In this way, we've separated the Vide what a video is responsible for and what is done with videos
+In this way, we've separated the responsibility of the Video class by having one that represents what a video is responsible for, and one for the operation that handles uploads
 We can also decide to extract the `url` and `conn` objects to a separate class that defines a connection for other purposes
 
 ### **O**pen Closed Principle
 A class should be open for extension, but closed for modification
 - be able to extend a classes behavior without being able to modify it
-```js
+```java
 public class Video {
 	private String title;
 	private int time;
@@ -185,7 +185,7 @@ public class Video {
 ```
 
 If we wanted to be able to calculate a video's earnings based on it's respective category, we'd CREATE a class solely to do so
-```cpp
+```java
 public class EarningCalculator {
 	public double calculateEarnings(Video video) {
 		return switch (video.getCategory()) {
@@ -209,7 +209,7 @@ public class EarningCalculator {
 
 The comment suggest that instead of using this approach, we should just create a class for each (new) category, instead of one master class for all categories.
 - inherently *decoupling* the caller from the calculator classes
-```cpp
+```java
 public class EducationalEarningsCalculator implements IEarningsCalculator {
 	@Override
 	public double calculateEarnings(Video video) {
@@ -239,7 +239,7 @@ We declare an interface to define a *shared contract* for calculating video earn
 ### **L**iskov Substitution Principle
 "Subtypes should be replaceable by their base types"
 - think twice before using inheritance (shouldn't be extended based off the fact that they share something in common)
-```js
+```java
 public class Video {
 	//...
 	public double getNumberOfViews(Video video) {
@@ -251,7 +251,7 @@ public class Video {
 ```
 What if we had a "premium video" where we don't want to throw an ad?
 The naive approach might be to create a `PremiumVideo` class that `Extends` our `Video` class. This class might have a `premiumId`. In this class we would `@Override` our `playRandomAd()` method to throw a different `Exception`
-```js
+```java
 public class PremiumVideo Extends Video {
 	private int premiumId;
 	@Override
@@ -266,7 +266,7 @@ The problem with this approach is that if we were trying to access a premium vid
 Instead we can *refactor* our code to use **composition** as the Liskov principle suggest. 
 We define a NEW class `VideoManager`, where all the logic we need is stored within
 - classes can now "cherry pick" the behaviors they need
-```js
+```java
 public class VideoManager {
 	private String title;
 	//...
@@ -301,7 +301,7 @@ public class PremiumVideo {
 "Many specific interfaces are better than a general interface"
 - interfaces having many behaviors are difficult to maintain and evolve
 
-```js
+```java
 public class Video
 	implements IVideoActions, IAdsActions {
 	@Override
@@ -331,3 +331,35 @@ public interface IAdsActions {
 
 ### **D**ependency Inversion Principle
 "We must depends on abstractions and not concrete classes"
+- your main code should rely on a general rulebook (an interface) rather than a specific tool (a concrete class)
+```java
+public class Service {
+	private EarningCalculator calculator;
+	public Service(EarninCalculator calculator)
+}
+// 1. The Rulebook (interface)
+// Create an interface that just defines the requires method, no math
+public interface EarningsCalculator {
+	double calculateEarnings(Video video);
+}
+// 2. Specific Tools (Concrete Classes)
+// Next, create different classes that follow that rulebook in their own way
+public class AdCalculator implements EarningCalculator {
+	public double calculateEarnings(Video video) {
+		return video.getViews() * 0.01; // math for ad revenue
+	}
+	
+}
+public class SponsorCalculator implements EarningCalculator {
+	public double calculateEarnings(Video video) {
+		return 500.00; // flat rate for sponsored video
+	}
+}
+// 3. Plug them into Service
+// Use AdCalculator
+Service adService = new Service(new AdService());
+adService.calculateEarnings(myVideo); // Runs AdCalculator's math
+// Switch to SponsorCalculator without touching Service's code
+Service sponsorService = new Service(new SponsorService());
+sponsorService.calculateEarnings(myVideo);
+```
