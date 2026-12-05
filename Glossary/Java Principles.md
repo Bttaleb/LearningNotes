@@ -366,4 +366,17 @@ sponsorService.calculateEarnings(myVideo);
 ```
 
 ### Thinking in abstractions
-Start by describing *what* you code needs to *do* (verb/)
+Start by describing *what* you code needs to *do* (verb/capability) rather than *how* it does it or *what* object it uses (concrete noun)
+- mental shift from "building a specific machine" to "designing the electrical outlet" that any compatible machine can plug into
+
+1. Design from the caller outward (Consumer-First)
+	Instead of creating a class first & figuring out what to call it, write the calling code first as if helper already exists
+	- **Concrete thinking**: "I need to create a `StripePaymentProcessor` object and call `chargeCreditCard()`
+	- **Abstract Thinking**: "Inside my checkout method, I just need something the can `processPayment(amount)`. I don't care yet whether its Stripe, Paypal, or a fake test double"
+	- **Result**: The method signature you wish you had *becomes* your interface (`PaymentGateway`)
+2. Swap Test
+	Whenever writing a class or method, ask: "what if tomorrow i had to replace this with a completely different tool, or test it without touching the internet/database?"
+	- If code talks directly to MySQL databse, swapping to PostgreSQL requires rewriting logic
+	- if you put `PayoutRespository` or `VideoStorage` interface in between, swapping implementation becomes a one-line change
+3. Group by Role/Capability, not Category
+	Beginners create abstractions based on real-world taxonomy (`Animal` or `Vehicle`), which leads to Liskov Subsitution traps (`Penguin` inheriting `fly()` from `Bird`). Instead, group things by what they can **do** for a specific caller
