@@ -4,7 +4,7 @@ aliases: []
 source: ""
 description: ""
 ---
-## **OOP**
+## **OOP** (EIPA)
 Lets use an online pizza application for this example, our app needs to:
 - remember what customers ordered
 - calculate total
@@ -41,23 +41,48 @@ Our order object holds the details of a customer's order, but we can't define a 
 This *reusable* descriptions is called a class
 - defines the structure and behavior objects of type can have
 Our order class describes what our order should contain & what operations it should support
-```
-[class Order]
-items
-quantities          structure
-total
-payment_status
-_______________
-add_item()           behavior
-calculate_total()
-cancel()
+```mermaid
+flowchart LR
+    subgraph Receipt["BERRY'S PIZZA — Sam's order"]
+        direction TB
+        R1["ITEMS: Cheese, Cola"]
+        R2["QTY: 2, 1"]
+        R3["TOTAL: $33.00"]
+        R4["PAYMENT: unpaid"]
+    end
+
+    subgraph Object["sams_order"]
+        direction TB
+        subgraph State["STATE (properties)"]
+            direction TB
+            S1(["items"])
+            S2(["quantities"])
+            S3(["total"])
+            S4(["payment_status"])
+        end
+
+        subgraph Behavior["BEHAVIOR"]
+            direction TB
+            B1(["add_item()"])
+            B2(["calculate_total()"])
+            B3(["cancel()"])
+        end
+    end
+
+    Receipt --> Object
+
+    %% Custom Colors to match the image
+    style Receipt fill:#ffffff,stroke:#e53935,stroke-width:2px,color:#111111
+    style Object fill:#ffffff,stroke:#00897b,stroke-width:2px,color:#00695c
+    style State fill:#e0f2f1,stroke:#80cbc4,color:#00695c
+    style Behavior fill:#ede7f6,stroke:#b39ddb,color:#4527a0
 ```
 The class is the *template*, each object is an individual instance created from it
 
 We can use an *initialization mechanism* to fill our a **new** order's starting information. This is so we can initialize our new object's state
 	**insight**: the class defines how our new order object is setup so we don't have to repeat that logic every time (consistent way to create orders)
 
-## Encapsulation
+### Encapsulation
 Our *menu screen*, *checkout*, *order history*, *discounts* all work with the same order objects (**BAD**)
 **Problem**: Our design makes mistakes too easy to introduce (bug: discounts might end up setting payment status to "paid" before customer actually pays) 
 **Solution**: We need the order to control the rules governing its own state
@@ -81,7 +106,7 @@ public class Order {
 This is called **encapsulation**, where it groups data with the behavior that manages it; while controlling how an objects state can be accessed or changed
 Encapsulation IS NOT a *security wall*, but helps structure our code and enforce rules
 
-## Inheritance
+### Inheritance
 Returning to the menu, our pizza shops now sells Pepperoni, Veggie, Drinks, Desserts, etc.
 - every item has a name, price, and its own characteristics
 Pizzas: size and toppings
@@ -91,7 +116,7 @@ Desserts: details
 **Solution**: We can group these items on our menu in a class, `MenuItems`, that share the same general information (`price`, `name`, `display()`), then create more specific classes that build on it `Pizza(MenuItem)` -> [size, toppings], `Drink(MenuItem)` -> [volume], `Dessert(MenuItem)` -> [details]
 Ask yourself "Is this thing a *kind of* that thing?": A `pizza` is a *kind of* `MenuItem`
 
-## Composition
+### Composition (not a part of the 4 pillars)
 We want to be able to offer a family combo of `n` items at a discounted price
 A family combo IS NOT a *kind of* pizza, or drink, but a combination of different items
 "What *parts or capabilities does it have*" lets us know that a combo meal SHOULD NOT inherit from menu item, but create a combo object instead that contains the individual items
@@ -127,7 +152,7 @@ public class Combo Extends MenuItem {
 Building a larger object by combining other objects that have their own responsibilities
 	**Insight**: *Inheritance* describes a "IS-A" relationship: a pizza IS-A MenuItem. *Composition* describes a "HAS-A" relationship: a family combo "HAS-A" pizza, drink, etc.
 
-## Polymorphism
+### Polymorphism
 "Same operation, different behavior"
 We want to print a receipt of the customers total
 The naive approach is to check the item's type then apply a specific pricing rule, but what if we have multiple different bottled drinks, meal deals, or seasonal items?
@@ -141,6 +166,43 @@ The naive approach is to check the item's type then apply a specific pricing rul
 | Family Combo  | Bundle Rule<br>$45 - $6 -> $39 |
 | Total         | $59                            |
 The receipt doesn't need to understand every calculation, only that each item PROVIDES each operation it needs
+
+### Abstraction
+Exposes the essential operations another part of the app needs, while hiding unnecessary implementation details
+Moving onto checkout, we might have different way to complete a payment:
+- credit card -> chip + pin -> payment gateway
+- digital wallet -> face id -> wallet provider
+- new provider -> ???
+The order class SHOULD NOT know about the order, every new payment provider would cause changes to the order logic
+What does every order know? -> Request a payment for a particular amount, find out if payment succeeded
+What does it NOT need to know? -> every step the payment provider performs behind the scenes
+An **interface** provides with a way to express this expectation
+- a set of operations a class agrees to provide (contract)
+```mermaid
+classDiagram
+    direction TB
+
+    class PaymentMethod {
+        <<interface>>
+        +process_payment(amount)
+    }
+
+    note for PaymentMethod "A CONTRACT"
+
+    class CardPayment {
+        +process_payment(amount)
+    }
+
+    class WalletPayment {
+        +process_payment(amount)
+    }
+
+    PaymentMethod <|.. CardPayment : implements
+    PaymentMethod <|.. WalletPayment : implements
+
+```
+
+
 ## SOLID
 ### **S**ingle Responsibility Principle
 "A class should have one, and only one, responsibility and reason to change"
