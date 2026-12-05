@@ -96,13 +96,36 @@ We want to be able to offer a family combo of `n` items at a discounted price
 A family combo IS NOT a *kind of* pizza, or drink, but a combination of different items
 "What *parts or capabilities does it have*" lets us know that a combo meal SHOULD NOT inherit from menu item, but create a combo object instead that contains the individual items
 ```java
-public class MenuItem {
+public abstract class MenuItem { // Base class (or interface)
 	public String name;
 	public int price;
 }
-public class Combo(MenuItem)
+public class Pizza Extends MenuItem { // Single item IS-A menuItem
+	@Override
+	public double calculatePrice() { return 12.00; }
+	@Override
+	public void display() { System.out.println("Large") };
+}
+// Combo IS-A MenuItem, and HAS-A pizza, drinks, and side
+public class Combo Extends MenuItem {
+	private Pizza pizza;
+	private Drink drink1;
+	private Drink drink2;
+	private Side side;
+	public Combo(Pizza pizza, Drink drink1, Drink drink2, Side side) {
+		this.pizza = pizza;
+		this.drink1 = drink1;
+		this.drink2 = drink2
+		this.side = side;
+	}
+	@Override
+	public double calculatePrice() {
+		return (pizza.calculatePrice() + drink1.calculatePrice() + drink2.calculatePrice() + side.calculatePrice()) * 0.90; // sum & apply discount
+	}
+}
 ```
-
+Building a larger object by combining other objects that have their own responsibilities
+	**Insight**: *Inheritance* describes a "IS-A" relationship: a pizza IS-A MenuItem. *Composition* describes a "HAS-A" relationship: a family combo "HAS-A" pizza, drink, etc.
 
 ## SOLID
 ### **S**ingle Responsibility Principle
