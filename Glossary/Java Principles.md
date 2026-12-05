@@ -115,7 +115,7 @@ public class Fruit extends Item {
 ```
 
 ## SOLID
-**S**ingle Responsibility Principle
+### **S**ingle Responsibility Principle
 "A class should have one, and only one, responsibility and reason to change"
 ```js
 public class Video {
@@ -166,7 +166,7 @@ public class UploadVideo { // video shouldn't know how it's uploaded to the db
 In this way, we've separated the Video class from what a video is responsible for and what is done with videos
 We can also decide to extract the `url` and `conn` objects to a separate class that defines a connection for other purposes
 
-**O**pen Closed Principle
+### **O**pen Closed Principle
 A class should be open for extension, but closed for modification
 - be able to extend a classes behavior without being able to modify it
 ```js
@@ -236,7 +236,7 @@ We declare an interface to define a *shared contract* for calculating video earn
 - each category now encapsulates its own payout logic in a separate class
 - classes are now CLOSED for modification but OPEN for extension
 
-**L**iskov Substitution Principle
+### **L**iskov Substitution Principle
 "Subtypes should be replaceable by their base types"
 - think twice before using inheritance (shouldn't be extended based off the fact that they share something in common)
 ```js
@@ -250,4 +250,84 @@ public class Video {
 	}
 ```
 What if we had a "premium video" where we don't want to throw an ad?
-We define a NEW class `VideoManager`, where every video is managed by 
+The naive approach might be to create a `PremiumVideo` class that `Extends` our `Video` class. This class might have a `premiumId`. In this class we would `@Override` our `playRandomAd()` method to throw a different `Exception`
+```js
+public class PremiumVideo Extends Video {
+	private int premiumId;
+	@Override
+	public void playRandomAd() throws Exception {
+		throw new Exception("No Ads during Premium Videos");
+	}
+}
+```
+The problem with this approach is that if we were trying to access a premium video within a list of videos, our new exception being thrown might cause our application to crash
+
+
+Instead we can *refactor* our code to use **composition** as the Liskov principle suggest. 
+We define a NEW class `VideoManager`, where all the logic we need is stored within
+- classes can now "cherry pick" the behaviors they need
+```js
+public class VideoManager {
+	private String title;
+	//...
+	private int Views;
+	
+	public double getNumberOfHours() {
+		return (time / 3600) * views;
+	}
+	public void playRandomAd() {
+	// play ad
+	}
+}
+public class Video {
+	private VideoManager manager;
+	public double getNumberOfHoursPlayed() {
+		return manager.getNumberOfHours();
+	}
+	public void playRandomAd() {
+		manager.playRandomAd();
+	}
+}
+public class PremiumVideo {
+	private int premiumId;
+	private VideoManager manager;
+	public double getNumberOfHoursPlayed() {
+		return manager.getNumberOfHours();
+	}
+}
+```
+
+### **I**nterface Segregation Principle
+"Many specific interfaces are better than a general interface"
+- interfaces having many behaviors are difficult to maintain and evolve
+
+```js
+public class Video
+	implements IVideoActions, IAdsActions {
+	@Override
+	public double getNumberofHoursPlayed() {
+		...
+	}
+	@Override
+	public void playRandomAd() {
+		...
+	}
+}
+public class PremiumVideo
+	implements IAdsActions {
+	@Override
+	public double getNumberOfHoursPlayed() {
+		...
+	}
+}
+// where our classes use...
+public interface IVideoActions {
+	double getNumberOfHoursPlayed();
+}
+public interface IAdsActions {
+	void playRandomAd();
+}
+```
+
+### **D**ependency Inversion Principle
+"We must depends on abstractions and not concrete classes"
