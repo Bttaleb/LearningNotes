@@ -57,6 +57,7 @@ The class is the *template*, each object is an individual instance created from 
 We can use an *initialization mechanism* to fill our a **new** order's starting information. This is so we can initialize our new object's state
 	**insight**: the class defines how our new order object is setup so we don't have to repeat that logic every time (consistent way to create orders)
 
+## Encapsulation
 Our *menu screen*, *checkout*, *order history*, *discounts* all work with the same order objects (**BAD**)
 **Problem**: Our design makes mistakes too easy to introduce (bug: discounts might end up setting payment status to "paid" before customer actually pays) 
 **Solution**: We need the order to control the rules governing its own state
@@ -76,6 +77,32 @@ public class Order {
 	}
 }
 ```
+
+This is called **encapsulation**, where it groups data with the behavior that manages it; while controlling how an objects state can be accessed or changed
+Encapsulation IS NOT a *security wall*, but helps structure our code and enforce rules
+
+## Inheritance
+Returning to the menu, our pizza shops now sells Pepperoni, Veggie, Drinks, Desserts, etc.
+- every item has a name, price, and its own characteristics
+Pizzas: size and toppings
+Drinks: volume
+Desserts: details
+**Problem**: We end up creating many classes with repeating details (`price`, `name`, `display()`)
+**Solution**: We can group these items on our menu in a class, `MenuItems`, that share the same general information (`price`, `name`, `display()`), then create more specific classes that build on it `Pizza(MenuItem)` -> [size, toppings], `Drink(MenuItem)` -> [volume], `Dessert(MenuItem)` -> [details]
+Ask yourself "Is this thing a *kind of* that thing?": A `pizza` is a *kind of* `MenuItem`
+
+## Composition
+We want to be able to offer a family combo of `n` items at a discounted price
+A family combo IS NOT a *kind of* pizza, or drink, but a combination of different items
+"What *parts or capabilities does it have*" lets us know that a combo meal SHOULD NOT inherit from menu item, but create a combo object instead that contains the individual items
+```java
+public class MenuItem {
+	public String name;
+	public int price;
+}
+public class Combo(MenuItem)
+```
+
 
 ## SOLID
 ### **S**ingle Responsibility Principle
