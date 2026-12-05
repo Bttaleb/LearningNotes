@@ -238,6 +238,7 @@ We declare an interface to define a *shared contract* for calculating video earn
 
 ### **L**iskov Substitution Principle
 "Subtypes should be replaceable by their base types"
+- any code that expects a base type must still work properly when handed a subtype instead without breaking behavior or needing special-case checks
 - think twice before using inheritance (shouldn't be extended based off the fact that they share something in common)
 ```java
 public class Video {
