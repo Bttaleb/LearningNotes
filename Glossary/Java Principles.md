@@ -130,7 +130,7 @@ public class Video {
 		// deals only with & directly with it's fields
 	}
 	
-	// method 2: open a connection to, and save video to database
+	// method 2: open a connection, and save video to database
 	public void persist() throws SQLException {
 		String url = "someurl//localhost:3666";
 		Connection conn = DriverManager.getConnection(url, "root", "");
@@ -163,7 +163,7 @@ public class UploadVideo { // video shouldn't know how it's uploaded to the db
 	}
 }
 ```
-In this way, we've separated the Video class from what a video is responsible for and what is done with videos
+In this way, we've separated the Vide what a video is responsible for and what is done with videos
 We can also decide to extract the `url` and `conn` objects to a separate class that defines a connection for other purposes
 
 ### **O**pen Closed Principle
