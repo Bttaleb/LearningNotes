@@ -201,8 +201,13 @@ classDiagram
     PaymentMethod <|.. WalletPayment : implements
 
 ```
-
-
+A contract might look like:
+```java
+interface PaymentMethod {
+	boolean processPayment(double amount);
+}
+```
+*Abstract* classes
 ## SOLID
 ### **S**ingle Responsibility Principle
 "A class should have one, and only one, responsibility and reason to change"
