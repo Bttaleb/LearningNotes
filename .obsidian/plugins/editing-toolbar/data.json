@@ -432,7 +432,7 @@
   "cMenuBottomValue": 4.25,
   "cMenuNumRows": 12,
   "cMenuWidth": 610,
-  "cMenuFontColor": "#00b0f0",
+  "cMenuFontColor": "#ff0000",
   "cMenuBackgroundColor": "rgba(92, 92, 92, 0.2)",
   "autohide": false,
   "Iscentered": false,

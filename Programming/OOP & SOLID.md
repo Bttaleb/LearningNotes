@@ -227,8 +227,18 @@ class Pizza Extends MenuItem {
 		// when a choice is created above: save its given number into "extra"
 		Size(double extra) { this.extra = extra; }
 	}
+	Size size;
+	public double calculatePrice() { return price + size.extra; }
 }
 ```
+
+## Key Distinctions
+### Encapsulation vs Abstraction
+**Encapsulation**: controls how an objects state is accessed or changed
+`payment_status`
+- `mark_paid()` <font color="#00b050">allowed</font>
+- `status = "paid"` <font color="#ff0000">blocked</font>
+**Abstractions**: exposes the operations we need, while hiding how the work is done
 
 ## SOLID
 ### **S**ingle Responsibility Principle
@@ -447,7 +457,7 @@ public interface IAdsActions {
 ```
 
 ### **D**ependency Inversion Principle
-"We must depends on abstractions and not concrete classes"
+"We must depend on abstractions and not concrete classes"
 - your main code should rely on a general rulebook (an interface) rather than a specific tool (a concrete class)
 ```java
 public class Service {
@@ -455,7 +465,7 @@ public class Service {
 	public Service(EarninCalculator calculator)
 }
 // 1. The Rulebook (interface)
-// Create an interface that just defines the requires method, no math
+// Create an interface that just defines the required method, no math
 public interface EarningsCalculator {
 	double calculateEarnings(Video video);
 }
@@ -482,7 +492,7 @@ sponsorService.calculateEarnings(myVideo);
 ```
 
 ### Thinking in abstractions
-Start by describing *what* you code needs to *do* (verb/capability) rather than *how* it does it or *what* object it uses (concrete noun)
+Start by describing *what* your code needs to *do* (verb/capability) rather than *how* it does it or *what* object it uses (concrete noun)
 - mental shift from "building a specific machine" to "designing the electrical outlet" that any compatible machine can plug into
 
 1. Design from the caller outward (Consumer-First)
