@@ -107,7 +107,7 @@ This is called **encapsulation**, where it groups data with the behavior that ma
 Encapsulation IS NOT a *security wall*, but helps structure our code and enforce rules
 
 ### Inheritance
-Returning to the menu, our pizza shops now sells Pepperoni, Veggie, Drinks, Desserts, etc.
+Returning to the menu, our pizza shop now sells Pepperoni, Veggie, Drinks, Desserts, etc.
 - every item has a name, price, and its own characteristics
 Pizzas: size and toppings
 Drinks: volume
@@ -150,7 +150,7 @@ public class Combo Extends MenuItem {
 }
 ```
 Building a larger object by combining other objects that have their own responsibilities
-	**Insight**: *Inheritance* describes a "IS-A" relationship: a pizza IS-A MenuItem. *Composition* describes a "HAS-A" relationship: a pizza "HAS-A" price, name, etc.
+	**Insight**: *Inheritance* describes an "IS-A" relationship: a pizza IS-A MenuItem. *Composition* describes a "HAS-A" relationship: a pizza "HAS-A" price, name, etc.
 
 ### Polymorphism
 "Same operation, different behavior"
@@ -207,7 +207,10 @@ interface PaymentMethod {
 	boolean processPayment(double amount);
 }
 ```
-**Abstract** classes are *incomplete* blueprints that cannot be turned into an object on its own, while a **concrete** class is a *finished* blueprint that you can use to create actual objects
+
+**Abstract** classes (`MenuItem`) are *incomplete* blueprints that cannot be turned into an object on its own, while a **concrete** class (`Pizza`, `Drink`) is a *finished* blueprint that you can use to create actual objects
+They provide a **shared foundation** that can contain working methods (`display()`) and shared data (`name`, `price`), requiring subclasses to perform specific operations (`calculatePrice`)
+
 ## SOLID
 ### **S**ingle Responsibility Principle
 "A class should have one, and only one, responsibility and reason to change"
