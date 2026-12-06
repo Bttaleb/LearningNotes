@@ -209,7 +209,26 @@ interface PaymentMethod {
 ```
 
 **Abstract** classes (`MenuItem`) are *incomplete* blueprints that cannot be turned into an object on its own, while a **concrete** class (`Pizza`, `Drink`) is a *finished* blueprint that you can use to create actual objects
-They provide a **shared foundation** that can contain working methods (`display()`) and shared data (`name`, `price`), requiring subclasses to perform specific operations (`calculatePrice`)
+They provide a **shared foundation** that can contain working methods (`display()`) and shared data (`name`, `price`), requiring subclasses to perform specific operations (`calculatePrice()`)
+```java
+abstract class MenuItem {
+	String name; double price;
+	// working method: already complete, inherited as-as by all subclasses
+	public void display() { System.out.println(name + "-$" +calculatePrice()); }
+	// abstract method: incomplete, MUST be defined by each subclass
+	abstract double calculatePrice();
+}
+class Pizza Extends MenuItem {
+	// define a fixed list of choices called Size:
+	// c1: SMALL(extra = 0), c2: MEDIUM(extra = 2), c3: LARGE(extra = 5)
+	enum Size { SMALL(0.0), MEDIUM(2.0), LARGE(5.0); 
+	// each choice stores: a permanent number called "extra"
+		final double extra;
+		// when a choice is created above: save its given number into "extra"
+		Size(double extra) { this.extra = extra; }
+	}
+}
+```
 
 ## SOLID
 ### **S**ingle Responsibility Principle
