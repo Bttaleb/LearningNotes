@@ -21,3 +21,29 @@ JVM is within the JRE, JRE is within the JDK
 Development tool such as:
 `javac` command to compile .java files into .class files 
 Java library source code
+
+## Types
+### Variables and Constants
+
+### Primitives and Reference Types
+Primitive - for storing simple values
+
+| Type   | Bytes | Range       |
+| ------ | ----- | ----------- |
+| byte   | 1     | [-128,127]  |
+| short  | 2     | [-32k, 32k] |
+| int    | 4     | [-2B, 2B]   |
+| long   | 8     |             |
+| float  | 4     |             |
+| double | 8     |             |
+| char   | 2     | A, B, C...  |
+| bool   | 1     | true/false  |
+
+**Reference** - for storing complex objects
+Packages create a namespace for our classes
+`Date now = new Date();`
+now is an "instance" of the Date class
+
+### Casting
+
+### Numbers, Strings, and Arrays
