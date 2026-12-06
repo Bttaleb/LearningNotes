@@ -212,6 +212,14 @@ A contract might look like:
 interface PaymentMethod {
 	boolean processPayment(double amount);
 }
+abstract class CardPayment implements PaymentMethod {
+	protected final String cardNumber;
+	protected final PaymentGateway gateway;
+	public CardPayment(String cardNumber, PaymentGateway gateway) {
+		this.cardNumber = cardNumber;
+		this.gateway = gateway;
+	}
+}
 ```
 
 **Abstract** classes (`MenuItem`) are *incomplete* blueprints that cannot be turned into an object on its own, while a **concrete** class (`Pizza`, `Drink`) is a *finished* blueprint that you can use to create actual objects
@@ -238,7 +246,6 @@ class Pizza extends MenuItem {
 }
 ```
 
-
 ## Key Distinctions
 ### Encapsulation vs Abstraction
 **Encapsulation**: controls how an objects state is accessed or changed
@@ -246,10 +253,29 @@ class Pizza extends MenuItem {
 - `mark_paid()` <font color="#00b050">allowed</font>
 - `status = "paid"` <font color="#ff0000">blocked</font>
 **Abstractions**: exposes the operations we need, while hiding how the work is done
+Both help manage complexity, but solve different problems
 
+Connecting abstraction back to our order:
+```mermaid
+flowchart LR
+    subgraph OrderBox["sams_order"]
+        direction TB
+        details["amount_due = 33.00<br/>payment_status = &quot;unpaid&quot;"]
+        paid_mini["payment_status = &quot;paid&quot;"]
+    end
 
+    card["card_payment<br/>(APPROVED)"]
+    gateway["payment gateway"]
 
+    details --> card
+    card --> gateway
+    gateway --> card
+    card --> paid_mini
 
+```
+
+The order calculates the amount due and *requests* (`process_payment()`) through the selected payment object (`card_payment`)
+The payment object handles its own implementation (`PaymentGateway`: authorize -> approved) and returns the result
 
 
 Next: [[SOLID]]
