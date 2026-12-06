@@ -150,7 +150,7 @@ public class Combo Extends MenuItem {
 }
 ```
 Building a larger object by combining other objects that have their own responsibilities
-	**Insight**: *Inheritance* describes a "IS-A" relationship: a pizza IS-A MenuItem. *Composition* describes a "HAS-A" relationship: a family combo "HAS-A" pizza, drink, etc.
+	**Insight**: *Inheritance* describes a "IS-A" relationship: a pizza IS-A MenuItem. *Composition* describes a "HAS-A" relationship: a pizza "HAS-A" price, name, etc.
 
 ### Polymorphism
 "Same operation, different behavior"
@@ -169,10 +169,10 @@ The receipt doesn't need to understand every calculation, only that each item PR
 
 ### Abstraction
 Exposes the essential operations another part of the app needs, while hiding unnecessary implementation details
-Moving onto checkout, we might have different way to complete a payment:
+Moving onto checkout, we might have different ways to complete a payment:
 - credit card -> chip + pin -> payment gateway
 - digital wallet -> face id -> wallet provider
-- new provider -> ???
+- new provider -> ??? (maybe bank withdrawal)
 The order class SHOULD NOT know about the order, every new payment provider would cause changes to the order logic
 What does every order know? -> Request a payment for a particular amount, find out if payment succeeded
 What does it NOT need to know? -> every step the payment provider performs behind the scenes
@@ -207,7 +207,7 @@ interface PaymentMethod {
 	boolean processPayment(double amount);
 }
 ```
-*Abstract* classes
+**Abstract** classes are *incomplete* blueprints that cannot be turned into an object on its own, while a **concrete** class is a *finished* blueprint that you can use to create actual objects
 ## SOLID
 ### **S**ingle Responsibility Principle
 "A class should have one, and only one, responsibility and reason to change"
