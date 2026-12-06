@@ -276,6 +276,13 @@ flowchart LR
 
 The order calculates the amount due and *requests* (`process_payment()`) through the selected payment object (`card_payment`)
 The payment object handles its own implementation (`PaymentGateway`: authorize -> approved) and returns the result
+The order is only marked paid after the order system confirms success
+
+Encapsulation: The order manager its state through controlled operations
+Inheritance: Pizza and Drink reuse shared MenuItem behavior
+Composition: A family combo brings many MenuItems together
+Polymorphism: Each object applies its own pricing rules when calculating its price
+Abstraction: The order requests payment through a common operation `process_payment()`
 
 
 Next: [[SOLID]]
