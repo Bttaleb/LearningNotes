@@ -502,7 +502,29 @@ Start by describing *what* your code needs to *do* (verb/capability) rather than
 	- **Result**: The method signature you wish you had *becomes* your interface (`PaymentGateway`)
 2. Swap Test
 	Whenever writing a class or method, ask: "what if tomorrow i had to replace this with a completely different tool, or test it without touching the internet/database?"
-	- If code talks directly to MySQL databse, swapping to PostgreSQL requires rewriting logic
+	- If code talks directly to MySQL database, swapping to PostgreSQL requires rewriting logic
 	- if you put `PayoutRespository` or `VideoStorage` interface in between, swapping implementation becomes a one-line change
 3. Group by Role/Capability, not Category
-	Beginners create abstractions based on real-world taxonomy (`Animal` or `Vehicle`), which leads to Liskov Subsitution traps (`Penguin` inheriting `fly()` from `Bird`). Instead, group things by what they can **do** for a specific caller
+   Instead of grouping by real-world taxonomy (`Bird`), group by what a specific caller needs the object to **do** (`Flyable`):
+
+   ```java
+   interface Flyable { void fly(); }
+   interface Swimmable { void swim(); }
+
+   class Sparrow implements Flyable {
+       public void fly() { /* soar */ }
+   }
+
+   class Penguin implements Swimmable {
+       public void swim() { /* glide */ }
+   }
+
+   // Caller asks for the capability, not the category
+   void launch(Flyable flyer) {
+       flyer.fly(); // Safe: Penguin can't be passed here
+   }
+   ```
+
+   Callers only request the exact contract they need, preventing subclasses from inheriting methods they have to fake or break.
+
+
