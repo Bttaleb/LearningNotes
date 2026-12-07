@@ -16,3 +16,5 @@ C++ supports all these
 ### Drawbacks
 - No universal GUI library (buttons, drop-downs, textboxes)
 - No single accepted way to handle errors (using library-provided exceptions can be costly)
+- Unicode and text support is lacking (text encoding is rough)
+
