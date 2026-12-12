@@ -33,7 +33,7 @@ Using a pointer that points to something that doesn't exist anymore may:
 ```cpp
 void Person::CreateResource(string name)
 {
-	Resource r(&name);
+	Resource r(name);
 	pResource = &r; // pResource Points to r (a Resource that holds a string)
 }
 // pResource no longer points to anything (holds a dangling pointer)
@@ -80,8 +80,21 @@ void Person::CreateResource(string name)
 Person Kate;
 Kate.CreateResource("name"); // `Kate.pResource`, pResource points to "name"
 Person Kate2;
-Kate2.CreateResource("different"); // `Kate2.pResource`, pResource is freed from "name" (Kate lost its resource), pResource now points to Kate2's name; "different"
+Kate2.CreateResource("different"); // Kate2 has her own pResource (it was null), so Kate still has "name"
 ```
+### Two owners, one resource
+The trouble starts when a `Person` is copied. Without a copy constructor, the compiler copies each member as is, and for a pointer that means copying the **address**, not the `Resource`.
+```cpp
+Person Kate;
+Kate.CreateResource("first");    // Kate.pResource = 0x100
+Person Kate2 = Kate;             // Kate2.pResource = 0x100 too: one Resource, two owners
+Kate2.CreateResource("second");  // deletes 0x100, then points Kate2 at a new Resource
+Kate.GetResourceName();          // undefined behavior: Kate still points at 0x100
+```
+The null check can't catch this. Kate's pointer isn't null, it's *stale*: the check says there's an address, not that anything still lives there. Adding only a destructor makes it worse, because Kate would delete `0x100` a second time.
+
+With `std::optional<Resource>`, the same copy duplicates the `Resource` itself, so each person has their own and changing Kate2 leaves Kate alone. See [[Reference & Pointer Members]] for the same address-copying behavior.
+
 The past solution to this was manual memory management
 ```cpp
 class Person
@@ -93,7 +106,7 @@ public:
 	void CreateResource(string name);
 	
 // Default constructor - takes no parameters (init pResource to nullptr)
-	Person() = default 
+	Person() = default;
 // Copy constructor - build a person from another person (don't copy the pointer)
 	Person(Person const& p);
 // Destructor (cleans object when done with it)
@@ -104,7 +117,7 @@ public:
 	Person(Person&& p) noexcept;
 // Move assignment operator
 	Person& operator=(Person&& p) noexcept;
-}
+};
 ```
 We might not want this solution because of the sheer amount of work it takes to implement these functions inside our classes
 ```cpp
@@ -112,7 +125,7 @@ We might not want this solution because of the sheer amount of work it takes to 
 void Person::CreateResource(string name)
 {
 	delete pResource;
-	pResource = new Person(name);
+	pResource = new Resource(name);
 }
 Person::Person(Person const& p)
 { 
@@ -129,11 +142,12 @@ public:
 	{
 		return pResource ? pResource -> GetName() : "";
 	}
-}
+};
 ```
-### Standard Library smart pointers
+### Let the Standard Library manage it (rule of zero)
 Use classes someone else wrote to take care of details properly
-- since these aren't real pointers we don't to worry about new, deleting, etc.
+- `optional` isn't a pointer: it holds the `Resource` itself, plus a "have one?" flag, so there's no `new` or `delete`
+- if every member cleans up after itself, you write **zero** special member functions
 
 ```cpp
 // Person.h
@@ -142,14 +156,14 @@ class Person
 {
 private:
 	// stuff like name, contact info etc.
-	optional<Resource> pResource = nullptr;
-}
+	std::optional<Resource> pResource; // starts empty (std::nullopt)
 public:
 	void CreateResource(string name);
 	std::string GetResourceName() const
-		{ return pResource ? pResource->GetName() : "" };
+		{ return pResource ? pResource->GetName() : ""; }
 		
 	Person() = default;
+};
 
 // Resource.h
 class Resource
@@ -159,7 +173,7 @@ private:
 public:
 	Resource(string n);
 	string GetName() const { return name; }
-}
+};
 
 
 ```
