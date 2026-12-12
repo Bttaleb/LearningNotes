@@ -31,3 +31,36 @@ Kate.CreateResource("name");
 - A variable cannot be used after it has gone out of scope
 - A pointer to something that is out of scope will not work as you expect
 
+What if we need to be able to create something in a function, but have it last longer than the function?
+- C++ has the *free store* or *heap*
+Before:
+```cpp
+void Person::CreateResource(string name)
+{
+	Resource r(name);
+	pResource = &r;
+}
+```
+After:
+```cpp
+void Person::CreateResource(string name)
+{
+	pResource = new Resource(name); 
+	// "new" allocates memory on the free store for pointer "pResource"
+}
+
+Person Kate;
+Kate.CreateResource("name");
+Kate.CreateResource("another"); // !!!
+```
+But what if we call `CreateResource()` twice? How does `pResource` point to both?
+- It doesn't. pResource now Points to `another`, leaving us having to "clean up" our **memory leak** caused by not freeing our first resource, `name`
+Now:
+```cpp
+void Person::CreateResource(string name)
+{
+	delete pResource; // calling delete on a null pointer doesn't do anything
+	pResource = new Resource(name);
+}
+```
+
