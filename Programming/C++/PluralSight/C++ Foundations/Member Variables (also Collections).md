@@ -64,3 +64,6 @@ void Person::CreateResource(string name)
 }
 ```
 
+### Special Member Functions
+Destructor - cleans up when object goes out of scope
+`Person::~Person()`
