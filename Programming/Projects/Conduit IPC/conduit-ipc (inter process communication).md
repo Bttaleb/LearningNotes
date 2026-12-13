@@ -327,7 +327,7 @@ How does recv_msg report each outcome?
 
 ## The Worker
 Purpose -> repeatedly receive a JOB, count the words in its test, send back a RESULT, until the coordinator closes the JOB pipe, then exit cleanly
-```c
+```cpp
 worker(job_fd, result_fd):
 	loop:
 		n = receive_msg(job_fd, &type, buf, sizeof buf) <- protocol layer

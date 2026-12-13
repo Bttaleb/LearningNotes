@@ -12,3 +12,16 @@ A set of integer types guaranteed to be the same size on any architecture
 - Modern compilers treat `std::int8_t` and `std::uint8_t` as a `signed cyhar` and `unsigned char` respectively
 - Fixed-width integers don't define new types, but are just aliases for existing integral types
 	on a system where `int` is 16-bits (and `long` is 32-bits), `std::int32_t` will be an alias for long instead
+### Best Practices for integral types
+- Prefer `int` when the size of the integer doesn't matter (asking for age or counting)
+- Prefer `std::int#_t` when storing a quantity that needs a guaranteed range
+- Prefer `std::uint#_t` when doing bit manipulation or well-defined wrap-around behavior is required (cryptography or random number generation)
+**Avoid the following when possible**
+- `short` and `long` integers (prefer a fixed-width int type instead)
+- The fast & least integral types (prefer a fixed-width int type instead)
+- Unsigned types for holding quantities (prefer a signed integer type instead)
+- The 8-bit fixed-width integer types (prefer a 16-bit fixed-width int type instead)
+- Any compiler specific fixed-width integers
+
+## What is std::size_t (a typedef)
+An alias for an implementation-defined *unsigned* integral type, the compiler decides if `std::size_t` is an unsigned `int`, `long`, `long long`, etc,
