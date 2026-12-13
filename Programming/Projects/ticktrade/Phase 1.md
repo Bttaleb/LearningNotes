@@ -3,12 +3,12 @@ tags:
   - ticktrade
   - os
   - phase-1
-source: "OSTEP ch. 6 Limited Direct Execution"
-rfc: "RFC-001 §1"
+source: OSTEP ch. 6 homework (Measurement)
+rfc: RFC-001 §1
 status: in-progress
 ---
 
-# Phase 1: Limited Direct Execution
+# OSTEP ch. 6 (LDE)
 
 ## The Crux
 > How do we efficiently virtualize the CPU **with control**?
@@ -164,3 +164,17 @@ Finally, OS **returns-from-trap** (restores B's registers and starts running it)
 ## Connections
 - RFC-001 §1: a contended mutex's slow path makes a system call and can trigger a context switch. These costs explain why the hot path avoids locks.
 - [[dual-mode]]: earlier class note on the mode bit
+
+# OSTEP ch. 26 Concurrency
+We have an abstraction for a single running process: a **thread** (single point of execution)
+We can use a **multi-threaded** program which has more than one point of execution (multiple PCs)
+- if two threads are running on a single processor, switching from one (T1) to running the other (T2), a **context switch** takes place (similar to the context switch between processes)
+>Why is this the case?
+>- register state of T1 must be saved and the register state of T2 restored before running T2
+
+With processes, we saved state to a **Process Control Block (PCB)**
+Now, we'll need one or more **Thread Control Blocks (TCBs)** to store a thread's state within a process
+
+*One major difference* in the context switch we perform between **threads** as compared to processes:
+> address space remains the same (no need to switch which page table we are using)
+
