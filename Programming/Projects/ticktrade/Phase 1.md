@@ -122,8 +122,13 @@ How can the OS **regain control** of the CPU so that it can switch between proce
 |                                                                                                                                                                                   |                                                                                                  | Process A<br>... |
 |                                                                                                                                                                                   | **timer interrupt**<br>save regs(A) to k-stack(A)<br>move to kernel mode<br>jump to trap handler |                  |
 | Handle trap<br>Call `switch()` routine<br>   save regs(A) to proc-struct(A)<br>   restore regs(B) from proc-struct(B)<br>   switch to k-stack(B)<br>**return-from-trap (into B)** |                                                                                                  |                  |
-|                                                                                                                                                                                   | restore regs(B) from k-stack(B)<br>move to user mode                                             |                  |
-|                                                                                                                                                                                   | j                                                                                                |                  |
+|                                                                                                                                                                                   | restore regs(B) from k-stack(B)<br>move to user mode<br>jump to B's PC                           |                  |
+|                                                                                                                                                                                   |                                                                                                  | Process B<br>... |
+Process A is running and then is interrupted by the **timer interrupt**
+Hardware saves its registers (onto kernel stack) and enters the kernel (switch to kernel mode)
+In timer interrupt handler, OS decides to switch from running Process A to Process B
+	at this point, calls `switch()` routine (saves registers of Process B) and **switches contexts**, specifically by changing the stack pinter to use B's kernel stack
+Finally, OS **returns-from-trap** (restores B's registers and starts running it)
 
 ---
 
