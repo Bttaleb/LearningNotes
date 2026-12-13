@@ -2,11 +2,10 @@
 tags:
   - memory
   - error-handling
-source: "PluralSight (C++ video)"
-description: "Why a reference member poisons assignment, and why a pointer member forces you to answer 'what does nothing mean?'"
-date: December 9, 2026
+source: PluralSight (C++ video)
+description: Why a reference member poisons assignment, and why a pointer member forces you to answer 'what does nothing mean?'
+date: 2026-12-12
 ---
-
 # Reference & Pointer Members
 
 The whole lesson turns on one distinction. A **reference is welded** to a thing at construction and can never be re-seated — it is a permanent second name for an existing object. A **pointer is a signpost**: it holds an address, it can point at nothing (`nullptr`), and you can repaint it to point somewhere else later. Everything that follows — a class that won't let you assign it, a function that crashes on a null, a design decision you can't avoid — falls out of that single difference.
