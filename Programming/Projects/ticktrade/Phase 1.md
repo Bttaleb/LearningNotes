@@ -67,11 +67,11 @@ This raises the two problems the rest of the chapter solves:
 
 > Correction to my earlier side note: a system call *looks like* a normal procedure call (e.g. `open()`), but that's a C library wrapper. Inside it, the wrapper puts the system-call number and arguments where the kernel expects them, then executes the trap instruction. The hardware switches to kernel mode and jumps to the handler the OS registered in the trap table. The program never chooses a kernel address itself.
 
-### Limited Direct Execution Protocol timeline: system call 
+### Limited Direct Execution (LDE) Protocol timeline: system call 
 
-| OS @ boot (kernel) | Hardware                            | Program (user) |
-| ------------------ | ----------------------------------- | -------------- |
-| init trap table    | remember address of syscall handler |                |
+| OS @ boot (kernel)  | Hardware                                     | Program (user) |
+| ------------------- | -------------------------------------------- | -------------- |
+| **init trap table** | remember address of...<br>   syscall handler |                |
 
 | OS @ run (kernel)                                                                                                                                                                                 | Hardware                                                                     | Program (user)                                            |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------- |
@@ -81,31 +81,49 @@ This raises the two problems the rest of the chapter solves:
 |                                                                                                                                                                                                   | save regs to kernel stack<br>move to kernel mode<br>jump to trap handler     |                                                           |
 | Handle trap<br>Do work of syscall<br>**return-from-trap**<br>                                                                                                                                     |                                                                              |                                                           |
 |                                                                                                                                                                                                   | restore regs from kernel stack<br>move to user mode<br>jump to PC after trap |                                                           |
-|                                                                                                                                                                                                   |                                                                              | ...<br>return from main<br>**trap**(via `exit()`)         |
+|                                                                                                                                                                                                   |                                                                              | ...<br>return from main<br>**trap** (via `exit()`)        |
 | Free memory of process<br>Remove from process list                                                                                                                                                |                                                                              |                                                           |
+The 2 phases in the LDE protocol are as follows
+1. *Boot time*
+	kernel initializes trap table & CPU remembers its location for subsequent use via privileged instructions (highlighted in bold)
+2. *Running a process*
+	- kernel sets up a few things before using a **return-from-trap** instruction to start 
+	- when process wishes to issue syscall, it traps back into OS (which handles it and returns via **return-to-trap**)
+	- process completes work and returns from `main()`
 
 ---
 
 ## Problem 2: Switching Between Processes
-<!-- Fill in from the next sections of ch. 6 -->
+How can the OS **regain control** of the CPU so that it can switch between processes?
 
 ### Cooperative approach
-- How it works:
-- Why it fails:
+- How it works: OS *trusts* the processes of the system to behave reasonably. The processes makes **syscalls** to transfer control of CPU to the OS
+- Why it fails: Processes can get stuck in an infinite loop, requiring us to **reboot the machine**
 
 ### Non-cooperative approach: timer interrupt
-- How it works:
-- Why it guarantees the OS gets control back:
+- How it works: a timer device is programmed to raise an interrupt every so many milliseconds
+- Why it guarantees the OS gets control back: When interrupts are raised, current running process is halted, and pre-configured **interrupt-handler** in the OS runs (OS can now stop current process and start a different one)
 
 ### Context switch
-- What gets saved, and where:
-- Who saves it, hardware or OS:
+- What gets saved, and where: a few register values for the currently-executing process onto its kernel stack
+- Who saves it, hardware or OS: The OS, by doing so, ensures when **return-from-trap** instruction is executed, the system resumes execution of another process instead of returning to the same one
 
 ### Protocol timeline: timer interrupt + context switch (redraw from memory)
 
-| OS (kernel) | Hardware | Program (user) |
-| --- | --- | --- |
-| | | |
+| OS @ boot (kernel)        | Hardware                                                         | Program (user) |
+| ------------------------- | ---------------------------------------------------------------- | -------------- |
+| **initialize trap table** |                                                                  |                |
+|                           | remember address of...<br>   syscall handler<br>   timer handler |                |
+| **start interrupt timer** |                                                                  |                |
+|                           | start timer<br>interrupt CPU in x ms                             |                |
+
+| OS @ run (kernel)                                                                                                                                                                 | Hardware                                                                                         | Program (user)   |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------------- |
+|                                                                                                                                                                                   |                                                                                                  | Process A<br>... |
+|                                                                                                                                                                                   | **timer interrupt**<br>save regs(A) to k-stack(A)<br>move to kernel mode<br>jump to trap handler |                  |
+| Handle trap<br>Call `switch()` routine<br>   save regs(A) to proc-struct(A)<br>   restore regs(B) from proc-struct(B)<br>   switch to k-stack(B)<br>**return-from-trap (into B)** |                                                                                                  |                  |
+|                                                                                                                                                                                   | restore regs(B) from k-stack(B)<br>move to user mode                                             |                  |
+|                                                                                                                                                                                   | j                                                                                                |                  |
 
 ---
 
