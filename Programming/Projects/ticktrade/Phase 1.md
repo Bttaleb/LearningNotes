@@ -175,6 +175,30 @@ We can use a **multi-threaded** program which has more than one point of executi
 With processes, we saved state to a **Process Control Block (PCB)**
 Now, we'll need one or more **Thread Control Blocks (TCBs)** to store a thread's state within a process
 
-*One major difference* in the context switch we perform between **threads** as compared to processes:
+*One major difference* in the **context switch** we perform between **threads** as compared to processes:
 > address space remains the same (no need to switch which page table we are using)
+
+The way the **stack** behaves is another difference between a thread and a process (we will refer to a classic process as a **single-threaded** process)
+
+In a multi-threaded process, threads run independently. Instead of a single stack in the address space, there will be one per thread. The stack of the relevant thread can be called the **thread-local** storage
+
+### Example: Thread Creation
+> We want to run a program that created two threads, each doing independent work (printing "A" or "B")
+
+The main program created two threads, running the function `myThread()`, with different arguments (string A or B)
+- Once created, threads can start running right away
+After creating two threads (T1 & T2), main thread calls `pthread_join()`, which waits for the particular thread to complete
+
+In the program `thread.cpp`, the ordering of execution is not particularly the same every time (although our code stays the same)
+#### Thread Trace (1)
+
+| main                                                                              | Thread 1                      | Thread 2                      |
+| --------------------------------------------------------------------------------- | ----------------------------- | ----------------------------- |
+| start running<br>prints "main: begin"<br>creates Thread 1<br>creates Thread 2     |                               |                               |
+|                                                                                   | runs<br>prints "A"<br>returns |                               |
+| creates Thread 2                                                                  |                               |                               |
+|                                                                                   |                               | runs<br>prints "B"<br>returns |
+| waits for T1<br>   *returns immediately; T1 is done*<br>waits for T2<br>   *retu* |                               |                               |
+|                                                                                   |                               |                               |
+|                                                                                   |                               |                               |
 
