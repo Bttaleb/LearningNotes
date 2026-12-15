@@ -9,7 +9,6 @@ status: in-progress
 ---
 
 # OSTEP ch. 6 (LDE)
-
 ## The Crux
 > How do we efficiently virtualize the CPU **with control**?
 
@@ -131,18 +130,6 @@ In timer interrupt handler, OS decides to switch from running Process A to Proce
 Finally, OS **returns-from-trap** (restores B's registers and starts running it)
 
 ---
-
-## Boxes
-
-| Box | Input | Output | Promise |
-| --- | --- | --- | --- |
-| trap | | | |
-| return-from-trap | | | |
-| timer interrupt | | | |
-| context switch | | | |
-
----
-
 ## Self-check (from memory)
 - [ ] Why can't a program jump straight to a kernel address?
 - [ ] Why must the trap table be set up at boot, in kernel mode?
@@ -151,16 +138,6 @@ Finally, OS **returns-from-trap** (restores B's registers and starts running it)
 - [ ] What does a context switch do to the CPU's caches?
 
 ---
-
-## Measurements (ch. 6 homework)
-
-| What | Machine | Result | Notes |
-| --- | --- | --- | --- |
-| System call cost | | | |
-| Context switch cost | | | |
-
----
-
 ## Connections
 - RFC-001 §1: a contended mutex's slow path makes a system call and can trigger a context switch. These costs explain why the hot path avoids locks.
 - [[dual-mode]]: earlier class note on the mode bit
@@ -218,5 +195,17 @@ In the program `thread.cpp`, the ordering of execution is not particularly the s
 |                                                                                | runs<br>prints "A"<br>returns |                               |
 | waits for T2<br>   *returns immediately; T2 is done<br>prints "main: end"<br>  |                               |                               |
 
-### It gets worse; shared data
-In the next example, we'll display how threads interact when they access shared data (both wish to update a global shared variable)
+### It gets worse; shared data (why counter++ breaks with two threads)
+Why does a multi-threaded process break a global shared variable?
+
+A `counter++` instruction may look like 1 instruction; but it's really 3
+	1. load the contents of `counter`'s address into register of T1
+	2. add 1 to the contents of T1's registers
+	3. store the contents of T1's register back into the address of `counter`
+Our variable `counter` is shared amongst both threads (T1 & T2), whereas the `counter`'s address is private to each thread
+If the OS interrupts T1 at the wrong moment (after storing), T2 works with old data;
+Thus, T2 sees `counter`'s old value 50, instead of 51; so our final value is 51, instead of 52
+This is known as a **race condition**; the code is a **critical section**; what we want is **mutual exclusion**
+
+**Self-check**: Why does an interrupt after T1 stores cause T2 to work with old data?
+> 
