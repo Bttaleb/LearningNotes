@@ -9,7 +9,7 @@ status: in-progress
 ---
 
 # OSTEP ch. 6 (LDE)
-## The Crux
+### The Crux
 > How do we efficiently virtualize the CPU **with control**?
 
 Virtualizing the CPU means the OS shares one physical CPU among many jobs: run one process for a little while, then another, and so on. This is [[time sharing]] the CPU.
@@ -206,10 +206,23 @@ Our `counter`'s address is shared amongst both threads (T1 & T2), whereas T1 and
 Since the scheduling of our threads are *uncontrolled*, the OS may interrupt at the wrong moment (after adding), giving T2 old data to work with;
 Thus, T2 sees `counter`'s old value 50, adds 1, and writes 51 to the address of `counter`; T1 then comes back and stores 51 to our counter's address again, giving us a final total of 51 instead of 52.
 This is known as a **race condition**; the code is a **critical section**; what we want is **mutual exclusion**
+> Due to race conditions, we get **indeterminate** results (different result each time)
 
 **Self-check**: If the interrupt landed after T1's store instead, would the final value be wrong?
 > No because after T2's state is restored, it would operate on our new `counter`'s value (51); giving us a total of 52
 
-### Atomicity
-What
+## Atomicity
+### The Crux
+> Provides support for synchronization
 
+How can we remove the possibility of an untimely interrupt?
+> Through this "super instruction" that allows the hardware to guarantee we execute **atomically**
+> - In this context, it means "as a unit" or "all or none"
+
+**Atomic** operations make it appear as if all the actions we want to group together occurred, or that none of them occurred with no in-between state visible (a **transaction**)
+
+We can build a set of **synchronization primitives** (by asking the hardware for a few useful instructions), which allow us to build multi-threaded code that accesses the *critical section* in a synchronized and controlled manner
+
+# OSTEP ch. 27 Interlude: Thread API
+### The Crux
+> Creating and controlling threads
