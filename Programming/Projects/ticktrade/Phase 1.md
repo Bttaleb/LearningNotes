@@ -198,14 +198,14 @@ In the program `thread.cpp`, the ordering of execution is not particularly the s
 ### It gets worse; shared data (why counter++ breaks with two threads)
 Why does a multi-threaded process break a global shared variable?
 
-A `counter++` instruction may look like 1 instruction; but it's really 3
+A `counter++` instruction is 1 line of code; but it's really 3 instructions
 	1. load the contents of `counter`'s address into register of T1
 	2. add 1 to the contents of T1's registers
 	3. store the contents of T1's register back into the address of `counter`
-Our variable `counter` is shared amongst both threads (T1 & T2), whereas the `counter`'s address is private to each thread
-If the OS interrupts T1 at the wrong moment (after adding), T2 works with old data;
-Thus, T2 sees `counter`'s old value 50, instead of 51; so our final value is 51, instead of 52
+Our `counter`'s address is shared amongst both threads (T1 & T2), whereas T1 and T2's registers are private
+Since the scheduling of our threads are *uncontrolled*, the OS may interrupt at the wrong moment (after adding), giving T2 old data to work with;
+Thus, T2 sees `counter`'s old value 50, adds 1, and writes 51 to the address of `counter`; T1 then comes back and stores 51 to our counter's address again, giving us a final total of 51 instead of 52.
 This is known as a **race condition**; the code is a **critical section**; what we want is **mutual exclusion**
 
-**Self-check**: Why does an interrupt after T1 *adds* cause T2 to work with old data?
-> 
+**Self-check**: If the interrupt landed after T1's store instead, would the final value be wrong?
+> No because after T2's state is restored, it would operate on our new `counter`'s value (51); giving us a total of 52
