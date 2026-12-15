@@ -203,9 +203,9 @@ A `counter++` instruction may look like 1 instruction; but it's really 3
 	2. add 1 to the contents of T1's registers
 	3. store the contents of T1's register back into the address of `counter`
 Our variable `counter` is shared amongst both threads (T1 & T2), whereas the `counter`'s address is private to each thread
-If the OS interrupts T1 at the wrong moment (after storing), T2 works with old data;
+If the OS interrupts T1 at the wrong moment (after adding), T2 works with old data;
 Thus, T2 sees `counter`'s old value 50, instead of 51; so our final value is 51, instead of 52
 This is known as a **race condition**; the code is a **critical section**; what we want is **mutual exclusion**
 
-**Self-check**: Why does an interrupt after T1 stores cause T2 to work with old data?
+**Self-check**: Why does an interrupt after T1 *adds* cause T2 to work with old data?
 > 
