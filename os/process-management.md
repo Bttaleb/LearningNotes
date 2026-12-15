@@ -7,8 +7,6 @@ description: "OS manages processes and threads executing on the system"
 ---
 
 # Process Management
-
-
 ## Key Terms
 
 | Term | Definition |
