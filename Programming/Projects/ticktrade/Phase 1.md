@@ -209,3 +209,7 @@ This is known as a **race condition**; the code is a **critical section**; what 
 
 **Self-check**: If the interrupt landed after T1's store instead, would the final value be wrong?
 > No because after T2's state is restored, it would operate on our new `counter`'s value (51); giving us a total of 52
+
+### Atomicity
+What
+
