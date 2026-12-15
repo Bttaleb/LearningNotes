@@ -255,3 +255,6 @@ If we wanted to wait for a thread to complete, call the routine `pthread_join()`
 ```cpp
 int pthread_join(pthread_t thread, void **value_ptr);
 ```
+This routine takes 2 arguments:
+1. of type `pthread_t`, used to specify which thread to wait for
+2. a pointer to the return value you expect back
