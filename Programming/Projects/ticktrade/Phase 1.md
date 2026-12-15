@@ -192,13 +192,31 @@ After creating two threads (T1 & T2), main thread calls `pthread_join()`, which 
 In the program `thread.cpp`, the ordering of execution is not particularly the same every time (although our code stays the same)
 #### Thread Trace (1)
 
-| main                                                                              | Thread 1                      | Thread 2                      |
-| --------------------------------------------------------------------------------- | ----------------------------- | ----------------------------- |
-| start running<br>prints "main: begin"<br>creates Thread 1<br>creates Thread 2     |                               |                               |
-|                                                                                   | runs<br>prints "A"<br>returns |                               |
-| creates Thread 2                                                                  |                               |                               |
-|                                                                                   |                               | runs<br>prints "B"<br>returns |
-| waits for T1<br>   *returns immediately; T1 is done*<br>waits for T2<br>   *retu* |                               |                               |
-|                                                                                   |                               |                               |
-|                                                                                   |                               |                               |
+| main                                                                                          | Thread 1                      | Thread 2                      |
+| --------------------------------------------------------------------------------------------- | ----------------------------- | ----------------------------- |
+| start running<br>prints "main: begin"<br>creates Thread 1<br>creates Thread 2<br>waits for T1 |                               |                               |
+|                                                                                               | runs<br>prints "A"<br>returns |                               |
+| waits for T2                                                                                  |                               |                               |
+|                                                                                               |                               | runs<br>prints "B"<br>returns |
+| prints "main: end"                                                                            |                               |                               |
+#### Thread Trace (2)
 
+| main                                                                                                                               | Thread 1                      | Thread 2                      |
+| ---------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ----------------------------- |
+| starts running<br>prints "main: begin"<br>creates Thread 1                                                                         |                               |                               |
+|                                                                                                                                    | runs<br>prints "A"<br>returns |                               |
+| creates Thread 2                                                                                                                   |                               |                               |
+|                                                                                                                                    |                               | runs<br>prints "B"<br>returns |
+| waits for T1<br>   *returns immediately; T1 is done*<br>waits for T2<br>   *returns immediately; T2 is done*<br>prints "main: end" |                               |                               |#
+#### Thread Trace (3)
+
+| main                                                                           | Thread 1                      | Thread 2                      |
+| ------------------------------------------------------------------------------ | ----------------------------- | ----------------------------- |
+| starts running<br>prints "main: begin"<br>creates Thread 1<br>creates Thread 2 |                               |                               |
+|                                                                                |                               | runs<br>prints "B"<br>returns |
+| waits for T1                                                                   |                               |                               |
+|                                                                                | runs<br>prints "A"<br>returns |                               |
+| waits for T2<br>   *returns immediately; T2 is done<br>prints "main: end"<br>  |                               |                               |
+
+### It gets worse; shared data
+In the next example, we'll display how threads interact when they access shared data (both wish to update a global shared variable)
