@@ -179,7 +179,7 @@ Based on everything in your vault right now:
 
 **Gap (not yet in your notes):**
 - Process creation and termination (fork/exec/wait/exit lifecycle)
-- Context switching mechanics (what gets saved, what gets restored, and the cost)
+- [[context switch|Context switching]] mechanics (what gets saved, what gets restored, and the cost)
 - Many-to-one, one-to-one, many-to-many thread mapping models
 - Deadlock prevention/avoidance/detection (you have the definition in [[process-management]] but not the strategies)
 

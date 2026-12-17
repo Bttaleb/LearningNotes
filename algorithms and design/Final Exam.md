@@ -39,7 +39,7 @@
 | Heapify (bottom-up)                                          | Θ(n)                            | Θ(n)                            | Θ(n)                            | Θ(1)             |
 | AVL Tree                                                     | Θ(logn)                         | Θ(logn)                         | Θ(logn)                         | Θ(n)             |
 | Horner's Rule                                                | Θ(n)                            | Θ(n)                            | Θ(n)                            | Θ(1)             |
-| Gaussian Elimination                                         | Θ(n<sup>2</sup>)                | Θ(n<sup>2</sup>)                | Θ(n<sup>2</sup>)                | Θ(1)             |
+| Gaussian Elimination                                         | Θ(n<sup>3</sup>)                | Θ(n<sup>3</sup>)                | Θ(n<sup>3</sup>)                | Θ(1)             |
 | Comparison / distribution counting sort                      | Θ(n<sup>2</sup>) / Θ(n + range) | Θ(n<sup>2</sup>) / Θ(n + range) | Θ(n<sup>2</sup>) / Θ(n + range) | Θ(n)             |
 | Horspool / Boyer Moore                                       | Θ(n/m)                          | Θ(n)                            | Θ(nm)                           | Θ(alphabet)      |
 | Hashing                                                      | Θ(1)                            | Θ(1)                            | Θ(n)                            | Θ(n)             |
@@ -200,7 +200,7 @@ Now `j` is the split point
 2. Pick the unvisited vertex with smallest distance (min. priority queue)
 	- Mark **visited**, distance is now final
 3. Relax its edges:
-	- For each neighbor v, if dist(u) + weight(u,v) < dist(v), update dist(v) and set prev(u) = u
+	- For each neighbor v, if dist(u) + weight(u,v) < dist(v), update dist(v) and set prev(v) = u
 4. Repeat until all vertices are visited
 ![[Excalidraw-Dijkstra]]
 ## 11. Huffman Coding
@@ -226,8 +226,8 @@ Now `j` is the split point
 	- "better off taking it" (its value + best packing of earlier items)
 **Recurrence** -> Let `F[i][c]` = best value using first `i` items with capacity `c`
 - Exclude item `i`: `F[i-1][c]`
-- Include item `i` (only if w<sub>i</sub> < c): value<sub>i</sub> + F[i-1]'[c-w<sub>i</sub>]
-- `F[i-1][c]` = max( `F[i-1][c]`, value<sub>i</sub> + F[i]'[c-w<sub>i</sub>])
+- Include item `i` (only if w<sub>i</sub> <= c): value<sub>i</sub> + F[i-1]\[c-w<sub>i</sub>]
+- `F[i][c]` = max( `F[i-1][c]`, value<sub>i</sub> + F[i-1]\[c-w<sub>i</sub>])
 ![[Excalidraw-Knapsack]]
 
 ## 13. Floyd-Warshall

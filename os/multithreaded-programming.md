@@ -9,9 +9,9 @@ date: 2026-02-19
 ---
 
 # Key Distinction
-**Thread vs Process:** A process gets its own address space, PCB, file descriptors. A thread shares code/data/files with other threads in the same process — only gets its own stack, registers, program counter. Cheaper to create, faster to switch, free communication (shared memory) — but shared memory creates [[synchronization|race conditions]].
+**Thread vs Process:** A process gets its own [[address space]], PCB, file descriptors. A thread shares code/data/files with other threads in the same process — only gets its own stack, registers, program counter. Cheaper to create, faster to switch, free communication (shared memory) — but shared memory creates [[synchronization|race conditions]].
 
-**Why multithreading:** Cheaper creation, faster context switching, no IPC needed (shared address space), responsiveness (one thread blocks, others continue).
+**Why multithreading:** Cheaper creation, faster [[context switch|context switching]], no IPC needed (shared address space), responsiveness (one thread blocks, others continue).
 
 **Challenges:** [[synchronization|Race conditions]], non-deterministic bugs, dividing work evenly, testing difficulty.
 

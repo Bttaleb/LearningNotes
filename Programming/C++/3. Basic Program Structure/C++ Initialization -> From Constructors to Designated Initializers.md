@@ -81,3 +81,8 @@ Date d;              // no braces: all three are GARBAGE, same as int x;
 ```
 
 ### Members must be initialized in the same order in which they are declared in the struct
+
+## Connections
+- [[3.2 Variables , Objects, Initialization]]: the brace forms this builds on
+- [[3.4 Uninitialized Variables & Undefined Behavior]]: what `Date d;` leaves in its members
+- [[data-vs-behavior]]: an aggregate is the "pure data" struct from that note

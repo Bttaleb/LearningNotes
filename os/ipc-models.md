@@ -10,7 +10,7 @@ date: 2026-03-24
 
 # IPC Models
 
-Processes are isolated by design — the OS gives each its own address space. When cooperating processes need to communicate, they need IPC (Inter-Process Communication).
+Processes are isolated by design — the OS gives each its own [[address space]]. When cooperating processes need to communicate, they need IPC (Inter-Process Communication).
 
 Two fundamental models, each with a core trade-off: **speed vs safety**.
 

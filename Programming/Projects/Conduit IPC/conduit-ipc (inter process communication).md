@@ -345,13 +345,13 @@ worker(job_fd, result_fd):
 
 | Input                                   | Count |
 | --------------------------------------- | ----- |
-| "hello world"                           | 11    |
+| "hello world"                           | 2     |
 | "" (empty, len = 0)                     | 0     |
-| "     " (only spaces)                   | 5     |
-| "   hello   " (leading/trailing spaces) | 11    |
-| "hello   world" (multiple spaces)       | 14    |
-| "hello/tworld/nfoo" (tabs, newlines)    | 17    |
-| "don't stop" (puncation)                | 10    |
+| "     " (only spaces)                   | 0     |
+| "   hello   " (leading/trailing spaces) | 1     |
+| "hello   world" (multiple spaces)       | 2     |
+| "hello\tworld\nfoo" (tabs, newlines)    | 3     |
+| "don't stop" (puncation)                | 2     |
 ### Key Observation
 DON'T count words, count word starts (moments you go from "not in a word" to "in a word").
 

@@ -42,7 +42,7 @@ Symmetric vs Asymmetric?
 
 - **Multiprogramming** — maximizing CPU utilization. Multiple programs loaded in memory simultaneously. CPU switches between to maximize utilization.
 	- Background tasks
-- **Timesharing** — minimizing response time. Logical extension of multiprogramming. CPU switches so frequently that the users interact with programs while they run.
+- **[[time sharing|Timesharing]]** — minimizing response time. Logical extension of multiprogramming. CPU switches so frequently that the users interact with programs while they run.
 	- User experience
 	- Real-time feel
 

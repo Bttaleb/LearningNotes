@@ -47,7 +47,7 @@ description: "Using threads, IPC, and producer-consumer as design questions for 
 	- Batch: one DB transaction for many messages makes the consumer faster
 
 ### 3. Race Conditions and Critical Sections
-- The queue is shared, so simultaneous access can corrupt it (lost update: both read `count = 5`, one writes 6, the other writes 4)
+- The queue is shared, so simultaneous access can corrupt it (lost update, a [[race condition]]: both read `count = 5`, one writes 6, the other writes 4)
 - Fix: mutual exclusion, but **lock only the critical section**
 	- Receiver: lock → append → unlock
 	- Saver: lock → remove → unlock → *then* write to DB

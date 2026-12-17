@@ -126,7 +126,7 @@ How can the OS **regain control** of the CPU so that it can switch between proce
 Process A is running and then is interrupted by the **timer interrupt**
 Hardware saves its registers (onto kernel stack) and enters the kernel (switch to kernel mode)
 In timer interrupt handler, OS decides to switch from running Process A to Process B
-	at this point, calls `switch()` routine (saves registers of Process B) and **switches contexts**, specifically by changing the stack pinter to use B's kernel stack
+	at this point, calls `switch()` routine (saves registers of Process A, restores Process B's) and **switches contexts**, specifically by changing the stack pinter to use B's kernel stack
 Finally, OS **returns-from-trap** (restores B's registers and starts running it)
 
 ---
@@ -145,7 +145,7 @@ Finally, OS **returns-from-trap** (restores B's registers and starts running it)
 # OSTEP ch. 26 Concurrency
 We have an abstraction for a single running process: a **thread** (single point of execution)
 We can use a **multi-threaded** program which has more than one point of execution (multiple PCs)
-- if two threads are running on a single processor, switching from one (T1) to running the other (T2), a **context switch** takes place (similar to the context switch between processes)
+- if two threads are running on a single processor, switching from one (T1) to running the other (T2), a **[[context switch]]** takes place (similar to the context switch between processes)
 >Why is this the case?
 >- register state of T1 must be saved and the register state of T2 restored before running T2
 
@@ -153,7 +153,7 @@ With processes, we saved state to a **Process Control Block (PCB)**
 Now, we'll need one or more **Thread Control Blocks (TCBs)** to store a thread's state within a process
 
 *One major difference* in the **context switch** we perform between **threads** as compared to processes:
-> address space remains the same (no need to switch which page table we are using)
+> [[address space]] remains the same (no need to switch which page table we are using)
 
 The way the **stack** behaves is another difference between a thread and a process (we will refer to a classic process as a **single-threaded** process)
 
@@ -205,7 +205,7 @@ A `counter++` instruction is 1 line of code; but it's really 3 instructions
 Our `counter`'s address is shared amongst both threads (T1 & T2), whereas T1 and T2's registers are private
 Since the scheduling of our threads are *uncontrolled*, the OS may interrupt at the wrong moment (after adding), giving T2 old data to work with;
 Thus, T2 sees `counter`'s old value 50, adds 1, and writes 51 to the address of `counter`; T1 then comes back and stores 51 to our counter's address again, giving us a final total of 51 instead of 52.
-This is known as a **race condition**; the code is a **critical section**; what we want is **mutual exclusion**
+This is known as a **[[race condition]]**; the code is a **critical section**; what we want is **mutual exclusion**
 > Due to race conditions, we get **indeterminate** results (different result each time)
 
 **Self-check**: If the interrupt landed after T1's store instead, would the final value be wrong?

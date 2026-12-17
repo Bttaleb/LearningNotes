@@ -47,3 +47,8 @@ Four-stage compilation pipeline
 1. Separate **declarations** (what exists) from **definitions** (how it works)
 2. Compile each source file independently
 3. Link them together into a single executable
+
+## Connections
+- [[4.2 Preprocessor & Header Guards]]: stage 1 of the pipeline in detail
+- [[4.1 Declarations, Definitions, & Multiple Code Files]]: what the linker matches up in stage 4
+- [[4.3 Functions, Parameters, Arguments, & Return Values]]: translation units, and why `inline` exists

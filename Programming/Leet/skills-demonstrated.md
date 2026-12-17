@@ -15,7 +15,7 @@ description: "What each solved problem actually demonstrates — technique, recr
 - **Signal:** *"I manipulate numbers at the digit level, reason about integer overflow, and hit O(1) space instead of converting to a string."*
 - **Concepts:** [[bounded memory]], [[word-RAM model]], [[digit building]], regular-vs-context-free (bounded input → finite → regular), [[pumping lemma]].
 
-### [[Longest Common Prefix]] (14) — multi-string array scan
+### [[14. Longest Common Prefix|Longest Common Prefix]] (14) — multi-string array scan
 - **Technique:** **vertical scanning** (compare column `j` across all strings), **monotonic early-stop**, **bounds-check-before-access**; build/return a substring in C via the null terminator.
 - **Signal:** *"I reason over many inputs at once, handle the 'for all' quantifier, and guard array bounds before indexing (no segfault on a short string)."*
 - **Concepts:** optimization over a set (not a language problem), two size dimensions (`O(n·m)`, not `n²`), *"for-all → the most restrictive element wins"* (shortest string caps the answer), [[Chomsky hierarchy]].

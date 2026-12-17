@@ -15,7 +15,7 @@ A small, fast **associative cache inside the MMU** that stores recent page-numbe
 
 - Stores Address-Space Identifiers (ASIDs)
 	- To uniquely ID each process (pid??) -> provides address-space protection
-	- If not, you would need to flush at every context switch (unusable)
+	- If not, you would need to flush at every [[context switch]] (unusable)
 
 ### Associative Memory
 - Compares input search data in parallel against all entries (single clock cycle)
@@ -46,7 +46,7 @@ First look to TLB (cache) for what you need (the address of the whole page):
 ## Memory Protection
 
 - Valid-Invalid bit attached to each entry in table
-	- if valid -> page is in process' logical address space (legal page)
+	- if valid -> page is in process' logical [[address space]] (legal page)
 	- if invalid -> page not in process' logical address space (segmentation fault)
 
 ## Shared Code

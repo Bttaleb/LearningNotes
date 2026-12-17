@@ -53,7 +53,7 @@ Job C:               [run]──────────────[run]
 
 ## Time-Sharing
 
-> Multiprogramming + fast response time for interactive use
+> Multiprogramming + fast response time for interactive use ([[time sharing]])
 
 ### Batch vs Time-Sharing
 

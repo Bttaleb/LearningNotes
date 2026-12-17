@@ -60,7 +60,7 @@ description: "Maps abstract CS/OS concepts to real-world applications and coding
 **Concept:** [[synchronization-tools]] — mutual exclusion, one thread at a time
 
 **In practice:**
-- **Database row locks** — when two users try to edit the same record, the database uses a mutex. First transaction locks the row, second waits. Without this, you get corrupted data (same race condition as your `race_condition.c` exercise)
+- **Database row locks** — when two users try to edit the same record, the database uses a mutex. First transaction locks the row, second waits. Without this, you get corrupted data (same [[race condition]] as your `race_condition.c` exercise)
 - **File systems** — when you save a file in two apps simultaneously, the OS locks the file. That's why you sometimes see "file is in use by another program"
 - **Banking transactions** — withdrawing from an ATM while a deposit processes. The account balance is the shared variable, each transaction needs exclusive access. Exactly like your `bank_simulation.c`
 

@@ -57,7 +57,7 @@ Non-preemptive. Pick shortest burst from ready queue. Optimal avg waiting for no
 Each process gets a priority. Highest runs first. Risk: **starvation** — low priority never runs. Fix: **aging** (increase priority over time).
 
 ### Round Robin (RR)
-Everyone gets a **time quantum**, rotate through ready queue. Fair — no starvation. Quantum too small = constant switching overhead. Too large = becomes FCFS.
+Everyone gets a **time quantum**, rotate through ready queue. Fair — no starvation. Quantum too small = constant [[context switch|switching]] overhead. Too large = becomes FCFS.
 
 Process finishes early? Releases CPU immediately. Quantum is a **maximum**, not fixed.
 
@@ -78,7 +78,7 @@ Same as MLQ but processes **move between queues** based on behavior. Use full qu
 ### pthread APIs
 - `SCHED_FIFO` — realtime FCFS within same priority. No quantum. Runs until done/blocked/preempted by higher priority.
 - `SCHED_RR` — realtime Round Robin within same priority. Time quantum for equal-priority threads.
-- `SCHED_OTHER` — default non-realtime time-sharing.
+- `SCHED_OTHER` — default non-realtime [[time sharing|time-sharing]].
 
 Both realtime policies require SCS (`PTHREAD_SCOPE_SYSTEM`).
 

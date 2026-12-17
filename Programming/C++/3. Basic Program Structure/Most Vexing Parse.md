@@ -45,3 +45,7 @@ Curly braces **can never** be read as a function declaration, so ambiguity dissa
 | `Doubler d(MyInt(i));` | `Doubler d{MyInt{i}};`                          |
 This is why we write `int x{};` instead of `int x();`
 - The braces `{}` mean always "make an object", never "declare a function"
+
+## Connections
+- [[3.2 Variables , Objects, Initialization]]: the initialization forms to compare
+- [[4.1 Declarations, Definitions, & Multiple Code Files]]: a function declaration is exactly what the compiler thinks it sees

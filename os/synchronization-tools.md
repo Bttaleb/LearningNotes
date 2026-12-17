@@ -139,7 +139,7 @@ Two ways a semaphore handles waiting. Likely exam question: "discuss the two imp
 
 Process loops checking: `while (S <= 0);`
 
-- **Pro:** No context switch overhead — faster if wait is short
+- **Pro:** No [[context switch]] overhead — faster if wait is short
 - **Con:** Wastes CPU cycles spinning
 - **Use on:** Multiprocessor systems, short expected waits
 
@@ -148,7 +148,7 @@ Process loops checking: `while (S <= 0);`
 Process calls `block()` and joins a waiting queue. `signal()` calls `wakeup()`.
 
 - **Pro:** Zero CPU waste while waiting
-- **Con:** Context switch cost (save/restore registers, switch address space)
+- **Con:** Context switch cost (save/restore registers, switch [[address space]])
 - **Use on:** Single-processor systems, long expected waits
 
 ### Key Insight
