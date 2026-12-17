@@ -26,7 +26,7 @@ You already do this instinctively. Your [[execution-models]] note doesn't just l
 | [[process-management\|Process states]] | OS needs to know what each process is doing so it can make scheduling decisions |
 | [[synchronization\|Critical sections]] | Shared data gets corrupted when multiple processes modify it concurrently |
 | [[multithreaded-programming\|User vs Kernel threads]] | Kernel threads are expensive; user threads are cheap but invisible to the OS |
-| [[chapter-6-cpu-scheduling\|CPU scheduling algorithms]] | Different workloads need different fairness/performance trade-offs |
+| [[cpu-scheduling\|CPU scheduling algorithms]] | Different workloads need different fairness/performance trade-offs |
 
 **Self-test:** If you can't name the problem, you don't understand the mechanism yet.
 
@@ -51,7 +51,7 @@ EVENT: [something happens]
 
 1. **A user presses a key while a program is waiting for input**
    - Interrupt fires → kernel handles I/O → process moves from waiting → ready
-   - Connect to: [[communications-models]], [[process-management]], your dual-mode knowledge from [[chapter-1-review]]
+   - Connect to: [[ipc-models]], [[process-management]], your dual-mode knowledge from [[chapter-1-review]]
 
 2. **Two threads try to increment a shared counter simultaneously**
    - Both read counter → both write same value → one increment lost
@@ -59,7 +59,7 @@ EVENT: [something happens]
 
 3. **A web server receives 1000 requests at once**
    - How does the OS decide which request gets CPU time?
-   - Connect to: [[chapter-6-cpu-scheduling]], [[multithreaded-programming]], [[sockets]]
+   - Connect to: [[cpu-scheduling]], [[multithreaded-programming]], [[sockets]]
 
 **Why this works for you specifically:** Your notes already have the pieces — [[execution-models]] has the CPU/I/O flow, [[memory]] has the storage hierarchy, [[synchronization]] has the critical section structure. The vertical trace forces you to connect them instead of studying them in isolation.
 
@@ -89,9 +89,9 @@ Process states are the skeleton of everything else. Every scheduling algorithm, 
 
 **Then layer on what you know:**
 
-- **New → Ready:** What decides when a process gets admitted? (Your [[chapter-6-cpu-scheduling]] concepts — long-term scheduler)
+- **New → Ready:** What decides when a process gets admitted? (Your [[cpu-scheduling]] concepts — long-term scheduler)
 - **Ready → Running:** This IS CPU scheduling. FCFS, SJF, Priority, Round-Robin — each one is a different answer to "which ready process runs next?"
-- **Running → Waiting:** The process called a blocking I/O operation. Connect to your [[communications-models]] note — blocking send/receive causes exactly this transition
+- **Running → Waiting:** The process called a blocking I/O operation. Connect to your [[ipc-models]] note — blocking send/receive causes exactly this transition
 - **Running → Ready:** Preemption. Your [[synchronization]] note distinguishes preemptive vs non-preemptive kernels — this is where that matters
 
 **Level up:** Once you can draw the basic diagram from memory, add the thread dimension. A process can be "running" even if its threads are in different states. Your [[multithreaded-programming]] note on user vs. kernel threads, the kernel only sees kernel thread states, not user thread states.
@@ -116,7 +116,7 @@ You already use analogies well (the bathroom lock for critical sections, the pen
 |---------|---------|
 | Process states | Job application: Applied (new) → Shortlisted (ready) → Interviewing (running) → Waiting for background check (waiting) → Hired/Rejected (terminated) |
 | User vs kernel threads | Employees vs contractors. The company (kernel) tracks contractors directly but doesn't know about the internal team structure (user threads) of a contracting firm (process) |
-| Buffering types | Delivery: Zero-capacity = hand-to-hand (both must be present). Bounded = mailbox (finite space). Unbounded = warehouse (sender never waits). Already in your [[communications-models]] — now connect it to process blocking behavior |
+| Buffering types | Delivery: Zero-capacity = hand-to-hand (both must be present). Bounded = mailbox (finite space). Unbounded = warehouse (sender never waits). Already in your [[ipc-models]] — now connect it to process blocking behavior |
 | Scheduling algorithms | Restaurant seating: FCFS = strict queue. SJF = quick orders first. Priority = VIP list. Round-robin = everyone gets 10 minutes then rotates |
 
 **Rule:** An analogy is only useful if you can also explain where it *breaks down*. The restaurant analogy breaks when you consider that processes can't choose to leave the queue — they get preempted. That's the insight.
@@ -170,12 +170,12 @@ Based on everything in your vault right now:
 - Memory hierarchy and caching — [[memory]], [[chapter-1-review]]
 - Dual-mode operation and why it exists — [[chapter-1-review]]
 - Synchronization fundamentals — [[synchronization]]
-- IPC models — [[communications-models]], [[sockets]]
+- IPC models — [[ipc-models]], [[sockets]]
 
 **Developing (have the facts, need deeper connections):**
 - Process states and transitions — [[process-management]] has the terms but not the full state diagram
 - Thread types and trade-offs — [[multithreaded-programming]] lists pros/cons but doesn't trace through *why* mechanically
-- CPU scheduling — [[chapter-6-cpu-scheduling]] is sparse; needs the vertical traces above
+- CPU scheduling — [[cpu-scheduling]] is sparse; needs the vertical traces above
 
 **Gap (not yet in your notes):**
 - Process creation and termination (fork/exec/wait/exit lifecycle)

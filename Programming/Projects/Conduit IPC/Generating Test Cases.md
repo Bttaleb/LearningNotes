@@ -175,6 +175,6 @@ Which generator found the most issues? The one you skip most is your blind spot 
 - (~1 month) Pick a past bug of yours. Which generator would have caught it?
 
 ## Related Notes
-- [[conduit-ipc (inter process communication)]] · [[protocol]] · [[ordinary-pipes]] · [[system-calls]]
+- [[conduit-ipc (inter process communication)]] · [[protocol]] · [[pipes]] · [[system-calls]]
 - [[dfa]] · [[study-methodology]]
 - Concepts to write up later: [[Design by Contract]] · [[Boundary Value Analysis]] · [[Equivalence Partitioning]] · [[Loop Invariants]]

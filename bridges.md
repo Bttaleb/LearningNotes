@@ -81,7 +81,7 @@ description: "Maps abstract CS/OS concepts to real-world applications and coding
 ---
 
 ### Page Tables → Memory Debugging & Virtual Memory
-**Concept:** [[chapter-8-main-memory]] — virtual-to-physical address translation
+**Concept:** [[main-memory]] — virtual-to-physical address translation
 
 **In practice:**
 - **Segfault debugging** — a crash at address `0x00000008` means page 0, offset 8. Page 0 is unmapped → null pointer dereference. The address split tells you exactly what went wrong
@@ -93,7 +93,7 @@ description: "Maps abstract CS/OS concepts to real-world applications and coding
 ---
 
 ### Process Scheduling → Task Queues & Load Balancing
-**Concept:** [[chapter-6-cpu-scheduling]] — deciding which process runs next
+**Concept:** [[cpu-scheduling]] — deciding which process runs next
 
 **In practice:**
 - **Web server request handling** — Nginx/Apache deciding which request to process next uses scheduling algorithms. Round Robin = each request gets equal time. Priority = premium users served first

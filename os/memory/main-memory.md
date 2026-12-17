@@ -37,11 +37,7 @@ First look to TLB (cache) for what you need (the address of the whole page):
 
 ## Locality of Reference
 
-3 reasons as to why we have *LOR*:
-1. Your code runs sequentially (usually)
-2. Loops (references array "A" over and over so it helps)
-	- `for (i=0; i < 100; i++) A[i] = 0;`
-3. functions/modules
+See [[memory#Locality of Reference]]. It's why a small TLB works: nearby accesses land on the same few pages.
 
 ## Memory Protection
 

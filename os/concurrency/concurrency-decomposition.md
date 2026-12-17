@@ -20,7 +20,7 @@ description: "Using threads, IPC, and producer-consumer as design questions for 
 
 ## Threads on a Single Core → "Where does my program wait?"
 - One core can't run two things at once, so threads there **overlap waiting**, not computing
-- Same idea as [[multiprogramming]]: switch work during I/O waits ([[execution-models]])
+- Same idea as [[execution-models|multiprogramming]]: switch work during I/O waits ([[execution-models]])
 - Concurrency = structuring work as independent tasks. Parallelism = actually running simultaneously
 - I/O-bound steps benefit from concurrency even on one core. CPU-bound steps don't
 - Swift `async/await`: a suspended task yields the thread while it waits

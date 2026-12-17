@@ -20,6 +20,7 @@ Two fundamental models, each with a core trade-off: **speed vs safety**.
 
 A region of memory that both processes can read/write directly.
 
+- POSIX: the shared memory segment is created first: `shm_fd = shm_open(name, O_CREAT | O_RDWR, 0666);`
 - Kernel involved **once at setup** (`shm_open()` system call), then **no kernel involvement** for data exchange
 - Fast — just regular memory reads/writes
 - Dangerous — if both processes access at the same time, [[synchronization|race conditions]] occur
@@ -56,8 +57,10 @@ Processes send/receive discrete messages through the kernel.
 ## Synchronization in Message Passing
 
 Blocking vs Non-blocking determines how send/receive behave:
-- **Blocking send** — sender waits until message is received
-- **Blocking receive** — receiver waits until message is available
+- **Blocking send** (synchronous) — sender waits until message is received
+- **Blocking receive** (synchronous) — receiver waits until message is available (NOT SENT!)
+- **Non-blocking send** (asynchronous) — sender sends message and continues
+- **Non-blocking receive** (asynchronous) — receiver gets either a valid message or a null message
 - If BOTH are blocking → **rendezvous** (both must be present for hand-off)
 
 Rendezvous is NOT [[process-management|deadlock]] — it's **intentional** and **resolves itself** when both sides show up. Deadlock is circular and permanent.
@@ -73,14 +76,14 @@ Queue of messages attached to a link. Three capacities:
 
 Pattern: as buffer size increases, sender gets more freedom.
 
-Connects to: [[Producer-Consumer Problem]] uses the same bounded buffer concept, but in shared memory **you** manage the buffer logic instead of the kernel.
+Connects to: [[classic-sync-problems#Producer-Consumer Problem|Producer-Consumer Problem]] uses the same bounded buffer concept, but in shared memory **you** manage the buffer logic instead of the kernel.
 
 ---
 
 ## Mechanisms
 
 - [[sockets]] — for communication across networks (IP + port)
-- [[ordinary-pipes|Ordinary Pipes]] — local, unidirectional, requires parent-child relationship, disappear when processes terminate
-- Named Pipes — local, bidirectional, no parent-child needed, persist after processes finish
+- [[pipes#Ordinary Pipes|Ordinary Pipes]] — local, unidirectional, requires parent-child relationship, disappear when processes terminate
+- [[pipes#Named Pipes|Named Pipes]] — local, bidirectional, no parent-child needed, persist after processes finish
 
 **When to use pipes vs sockets:** Pipes for local related processes. Sockets when processes are on different machines.

@@ -11,7 +11,7 @@ description: "The set of memory addresses a process can use: its own private vie
 
 ## What it means
 - Holds the program's code, data, heap and stack
-- The addresses are **virtual**. The page table maps them to physical memory ([[chapter-8-main-memory]])
+- The addresses are **virtual**. The page table maps them to physical memory ([[main-memory]])
 - **Processes** each get their own, which is why they need IPC to share data ([[ipc-models]])
 - **Threads** in one process share it. Each thread still gets its own stack inside it ([[multithreaded-programming]])
 

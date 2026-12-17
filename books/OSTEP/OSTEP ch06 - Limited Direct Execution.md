@@ -1,0 +1,141 @@
+---
+tags:
+  - os
+source: "OSTEP ch. 6"
+description: "System calls, traps, timer interrupts and context switches: running programs directly while keeping control"
+---
+# OSTEP ch. 6 (LDE)
+### The Crux
+> How do we efficiently virtualize the CPU **with control**?
+
+Virtualizing the CPU means the OS shares one physical CPU among many jobs: run one process for a little while, then another, and so on. This is [[time sharing]] the CPU.
+
+Two challenges:
+1. **Performance:** how do we virtualize without adding excessive overhead?
+2. **Control:** how do we run processes efficiently while keeping control of the CPU?
+
+Without control, a process could:
+- run forever
+- access information it shouldn't be allowed to access
+
+So the central challenge is high performance *and* control at the same time.
+
+---
+
+## The Basic Technique: Direct Execution
+*Direct* = just run the program directly on the CPU.
+
+**Starting a program, with no limits:**
+
+| OS | Program |
+| --- | --- |
+| Create entry for process list | |
+| Allocate memory for program | |
+| Load program into memory | |
+| Set up stack with argc / argv | |
+| Clear registers | |
+| Execute **call** main() | |
+| | Run main() |
+| | Execute **return** from main |
+| Free memory of process | |
+| Remove from process list | |
+
+This raises the two problems the rest of the chapter solves:
+1. **Restricted operations:** how does the OS make sure the program doesn't do anything we don't want, while still running efficiently?
+2. **Switching between processes:** while a process runs, the OS isn't running. How does the OS stop it and switch to another (implementing time sharing)?
+
+---
+
+## Problem 1: Restricted Operations
+**Goal:** keep direct execution (running natively on the CPU) but stop the program from doing privileged things itself.
+
+**Technique: protected control transfer.** The hardware provides different modes of execution:
+- **Kernel mode:** the OS has access to the machine's full resources.
+- **User mode:** applications don't have full access to hardware resources.
+
+### How a program asks for a privileged operation
+- **System call:** allow the kernel to carefully expose certain key pieces of functionality to user programs, such as accessing file system, creating & destroying processes, communicating with other processes, and allocating more memory
+- **[[trap instruction]]:** an instruction needed to execute a system call. jumps into the kernel and raises privilege to kernel mode (system can now perform whatever privileged operations are needed).
+- **Trap table** (set up at boot): How the kernel controls what code executes upon a trap
+- **Kernel stack:** Where the processor pushes program counter, flags, and other registers
+- **Return-from-trap:** Called by OS, returns into the calling user program, reducing the privilege level back to user mode
+
+> Correction to my earlier side note: a system call *looks like* a normal procedure call (e.g. `open()`), but that's a C library wrapper. Inside it, the wrapper puts the system-call number and arguments where the kernel expects them, then executes the trap instruction. The hardware switches to kernel mode and jumps to the handler the OS registered in the trap table. The program never chooses a kernel address itself.
+
+### Limited Direct Execution (LDE) Protocol timeline: system call 
+
+| OS @ boot (kernel)  | Hardware                                     | Program (user) |
+| ------------------- | -------------------------------------------- | -------------- |
+| **init trap table** | remember address of...<br>   syscall handler |                |
+
+| OS @ run (kernel)                                                                                                                                                                                 | Hardware                                                                     | Program (user)                                            |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------- |
+| 1. Create entry for process list<br>2. Allocate memory for program<br>3. Load program into memory<br>4. Setup user stack with argv<br>5. Fill kernel stack with reg/PC<br>6. **return-from-trap** |                                                                              |                                                           |
+|                                                                                                                                                                                                   | restore regs from kernel stack<br>move to user mode<br>jump to main          |                                                           |
+|                                                                                                                                                                                                   |                                                                              | Run main()<br>...<br>Call system call<br>**trap** into OS |
+|                                                                                                                                                                                                   | save regs to kernel stack<br>move to kernel mode<br>jump to trap handler     |                                                           |
+| Handle trap<br>Do work of syscall<br>**return-from-trap**<br>                                                                                                                                     |                                                                              |                                                           |
+|                                                                                                                                                                                                   | restore regs from kernel stack<br>move to user mode<br>jump to PC after trap |                                                           |
+|                                                                                                                                                                                                   |                                                                              | ...<br>return from main<br>**trap** (via `exit()`)        |
+| Free memory of process<br>Remove from process list                                                                                                                                                |                                                                              |                                                           |
+The 2 phases in the LDE protocol are as follows
+1. *Boot time*
+	kernel initializes trap table & CPU remembers its location for subsequent use via privileged instructions (highlighted in bold)
+2. *Running a process*
+	- kernel sets up a few things before using a **return-from-trap** instruction to start 
+	- when process wishes to issue syscall, it traps back into OS (which handles it and returns via **return-to-trap**)
+	- process completes work and returns from `main()`
+
+---
+
+## Problem 2: Switching Between Processes
+How can the OS **regain control** of the CPU so that it can switch between processes?
+
+### Cooperative approach
+- How it works: OS *trusts* the processes of the system to behave reasonably. The processes makes **syscalls** to transfer control of CPU to the OS
+- Why it fails: Processes can get stuck in an infinite loop, requiring us to **reboot the machine**
+
+### Non-cooperative approach: timer interrupt
+- How it works: a timer device is programmed to raise an interrupt every so many milliseconds
+- Why it guarantees the OS gets control back: When interrupts are raised, current running process is halted, and pre-configured **interrupt-handler** in the OS runs (OS can now stop current process and start a different one)
+
+### Context switch
+- What gets saved, and where: a few register values for the currently-executing process onto its kernel stack
+- Who saves it, hardware or OS: The OS, by doing so, ensures when **return-from-trap** instruction is executed, the system resumes execution of another process instead of returning to the same one
+
+### Protocol timeline: timer interrupt + context switch (redraw from memory)
+
+| OS @ boot (kernel)        | Hardware                                                         | Program (user) |
+| ------------------------- | ---------------------------------------------------------------- | -------------- |
+| **initialize trap table** |                                                                  |                |
+|                           | remember address of...<br>   syscall handler<br>   timer handler |                |
+| **start interrupt timer** |                                                                  |                |
+|                           | start timer<br>interrupt CPU in x ms                             |                |
+
+| OS @ run (kernel)                                                                                                                                                                 | Hardware                                                                                         | Program (user)   |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------------- |
+|                                                                                                                                                                                   |                                                                                                  | Process A<br>... |
+|                                                                                                                                                                                   | **timer interrupt**<br>save regs(A) to k-stack(A)<br>move to kernel mode<br>jump to trap handler |                  |
+| Handle trap<br>Call `switch()` routine<br>   save regs(A) to proc-struct(A)<br>   restore regs(B) from proc-struct(B)<br>   switch to k-stack(B)<br>**return-from-trap (into B)** |                                                                                                  |                  |
+|                                                                                                                                                                                   | restore regs(B) from k-stack(B)<br>move to user mode<br>jump to B's PC                           |                  |
+|                                                                                                                                                                                   |                                                                                                  | Process B<br>... |
+Process A is running and then is interrupted by the **timer interrupt**
+Hardware saves its registers (onto kernel stack) and enters the kernel (switch to kernel mode)
+In timer interrupt handler, OS decides to switch from running Process A to Process B
+	at this point, calls `switch()` routine (saves registers of Process A, restores Process B's) and **switches contexts**, specifically by changing the stack pinter to use B's kernel stack
+Finally, OS **returns-from-trap** (restores B's registers and starts running it)
+
+---
+## Self-check (from memory)
+- [ ] Why can't a program jump straight to a kernel address?
+- [ ] Why must the trap table be set up at boot, in kernel mode?
+- [ ] What breaks with the cooperative approach?
+- [ ] Why is a system call slower than a normal function call?
+- [ ] What does a context switch do to the CPU's caches?
+
+---
+## Connections
+- [[Phase 1]]: why these costs matter for ticktrade
+- [[dual-mode]]: earlier class note on the mode bit
+- [[OSTEP ch6 Homework - Measurement]]: measuring these costs
+- [[system-calls]]: the class-note version

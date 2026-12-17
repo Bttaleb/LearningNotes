@@ -15,7 +15,7 @@ date: 2026-02-19
 
 **Challenges:** [[synchronization|Race conditions]], non-deterministic bugs, dividing work evenly, testing difficulty.
 
-Thread scheduling connects to [[chapter-6-cpu-scheduling]] — PCS vs SCS determines whether threads compete within a process or across the system.
+Thread scheduling connects to [[cpu-scheduling]] — PCS vs SCS determines whether threads compete within a process or across the system.
 #Parallelism -> implies a system can perform more than one task SIMULTANEOUSLY
 #Concurrency -> supports more than one task making progress
 

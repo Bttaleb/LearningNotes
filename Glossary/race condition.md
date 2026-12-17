@@ -20,4 +20,4 @@ description: "The result depends on the timing of threads or processes that acce
 2. T2 loads 50, adds 1, stores 51
 3. T1 resumes and stores 51
 
-Two increments, but the result is 51 instead of 52. Full walkthrough in [[Phase 1]].
+Two increments, but the result is 51 instead of 52. Full walkthrough in [[OSTEP ch26 - Concurrency]].

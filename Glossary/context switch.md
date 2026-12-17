@@ -17,6 +17,6 @@ description: "The OS saves one process or thread's state and restores another's,
 - **Not the same as a mode switch:** a system call enters the [[kernel]] through a [[trap instruction]] and can return to the *same* process. No context switch is required.
 
 ## Example
-The timer interrupts Process A. The OS runs `switch()`: save A's registers, restore B's, move to B's kernel stack, then return-from-trap into B. Full timeline in [[Phase 1]].
+The timer interrupts Process A. The OS runs `switch()`: save A's registers, restore B's, move to B's kernel stack, then return-from-trap into B. Full timeline in [[OSTEP ch06 - Limited Direct Execution]].
 
 It's the mechanism that makes [[time sharing]] possible.

@@ -17,4 +17,4 @@ description: "Sharing one CPU by running each process for a short slice, then sw
 - **vs. space sharing:** space sharing divides the resource itself, like disk blocks, instead of taking turns
 
 ## Example
-Round Robin gives every process a fixed time quantum and rotates through the ready queue ([[chapter-6-cpu-scheduling]]).
+Round Robin gives every process a fixed time quantum and rotates through the ready queue ([[cpu-scheduling]]).

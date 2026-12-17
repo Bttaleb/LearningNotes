@@ -1,3 +1,9 @@
+---
+tags:
+  - os
+source: "OSTEP ch. 4"
+description: "What a process is, and how the OS virtualizes the CPU"
+---
 After completion, answer the following:
 ### 1. How does the OS provide the illusion to the user that it has more resources than it actually does?
 the OS **virtualizes** the CPU using a the technique known as *[[time sharing]]*
@@ -29,3 +35,7 @@ the intelligence in the OS comes in the form of **policies**, which are algorith
 to understand a process, we have to understand it's **machine state**: what a program can read or update while it's running
 memory is one component of a process' machine state. memory can be addressed by a process ([[address space]])
 registers are also part of a process' machine state; where instructions can be explicitly read or update registers
+
+## Connections
+- [[OSTEP ch06 - Limited Direct Execution]]: how the OS runs a process and still keeps control
+- [[process-management]]: the class-note version

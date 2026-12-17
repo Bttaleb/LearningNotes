@@ -54,3 +54,14 @@ Person B grabs pencil
 ```
 
 Both hold one resource, need the other, won't release what they have.
+
+---
+
+## Process Control Block (PCB)
+- Data structure used by OS to store information about a specific process (unique identifier)
+- Contains data such as:
+	- Process ID
+	- Process state
+	- Program counter : Address of next instruction to be executed
+	- Registers : 
+	- Memory management information

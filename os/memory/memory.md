@@ -63,7 +63,7 @@ Programs don't access memory randomly — they follow predictable patterns. Cach
 
 **Why locality exists:**
 1. **Sequential execution** — instructions run one after another
-2. **Loops** — same code/data accessed repeatedly
+2. **Loops** — same code/data accessed repeatedly, e.g. `for (i=0; i < 100; i++) A[i] = 0;`
 3. **Functions** — localized block of code + local variables
 
 | Type | Pattern | Cache Strategy |

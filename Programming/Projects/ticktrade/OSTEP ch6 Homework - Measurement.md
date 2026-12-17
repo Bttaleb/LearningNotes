@@ -11,7 +11,7 @@ status: in-progress
 # OSTEP ch. 6 Homework: Measuring System Calls and Context Switches
 
 ## Goal
-Put real numbers on the two costs from [[Phase 1]]: entering the kernel (system call) and switching processes ([[context switch]]). These are the costs behind a contended mutex, and why ticktrade's hot path avoids locks (RFC-001 §1).
+Put real numbers on the two costs from [[OSTEP ch06 - Limited Direct Execution]]: entering the kernel (system call) and switching processes ([[context switch]]). These are the costs behind a contended mutex, and why ticktrade's hot path avoids locks (RFC-001 §1).
 
 ## The three parts
 1. **Timer precision:** how small an interval can my clock actually measure?
@@ -40,5 +40,5 @@ Put real numbers on the two costs from [[Phase 1]]: entering the kernel (system 
 | Context switch, unpinned | | | |
 
 ## Connections
-- [[Phase 1]]: trap / return-from-trap and context switch mechanics
+- [[OSTEP ch06 - Limited Direct Execution]]: trap / return-from-trap and context switch mechanics
 - RFC-001 §1 and §10 (benchmark plan): these measurement habits carry straight into the queue benchmarks
