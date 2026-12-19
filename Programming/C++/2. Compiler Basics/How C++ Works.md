@@ -24,6 +24,23 @@ int main() {
 ### Overloaded Operator
 `<<` is an OO, think of them as a function (although it looks like an operator, operators are just functions)
 
+**Example: teaching `cout` to print your own type.** `cout` only knows built-in types. For a struct you write, you define what `<<` does:
+```cpp
+struct Point { int x; int y; };
+
+// a free function named operator<< : takes the stream and the object, returns the stream
+std::ostream& operator<<(std::ostream& os, const Point& p) {
+	os << "(" << p.x << ", " << p.y << ")";
+	return os;   // returning the stream is what lets calls chain
+}
+
+Point p{3, 4};
+std::cout << "p = " << p << '\n';   // prints: p = (3, 4)
+```
+- `std::cout << p` is really the call `operator<<(std::cout, p)`
+- Chaining works because each call returns the stream: `(cout << "p = ") << p` → `cout << p`
+- Take the object by `const&`: printing only reads it, and it avoids a copy
+
 ## Turning Source Code Into an Executable Binary
 Four-stage compilation pipeline
 1. **Preprocessing** (cleaning up and preparing raw source text)
