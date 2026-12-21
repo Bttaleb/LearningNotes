@@ -71,3 +71,24 @@ C++ STL guarantees runtime efficiency
 ### Searching faster with Binary search
 Linear search: O(N)
 Binary search: O(logN) -> for large values of N (1 million elements), we have a *lower* altitude which is faster for searching than linear 
+- binary search requires elements to be stored in **sorted** order
+
+### STL implementation of Binary Search
+```cpp
+// Find values in the *sorted* vector v
+auto it = std::lower_bound( begin(v), end(v), value );
+// faster than linear `std::find` BUT elements MUST be already sorted
+```
+
+### Sorting with std::sort
+```cpp
+// sort the elements in v
+std::sort( begin(v), end(v) );
+// we can customize sorting criteria by passing a third value
+std::sort( begin(v), end(v), CustomComparator)
+// CustomComparator might look like...
+[](auto elem1, auto elem2) {
+	// custom criteria for comparing elem1 and elem2
+	...
+}
+```
