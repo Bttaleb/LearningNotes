@@ -7,7 +7,6 @@ source: OSTEP ch. 4, 6, 26, 27
 rfc: RFC-001 §1
 status: in-progress
 ---
-
 # Phase 1: OS foundations for ticktrade
 
 ## Reading notes
