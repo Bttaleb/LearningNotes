@@ -8,7 +8,6 @@ An **implementation** is a specific compiler plus the standard library that come
 | **Undefined** | no rules at all, anything can happen | no | `arr[-1]`, signed `int` overflow, reading an uninitialized `int` (see [[3.4 Uninitialized Variables & Undefined Behavior]]) |
 | **Unspecified** | one of several valid outcomes; the compiler picks | **no** (and it may change between builds) | the order operands are evaluated in `a + b` |
 | **Implementation-defined** | one of several valid outcomes; the compiler picks | **yes**, and consistent for that compiler | `sizeof(int)`: usually `4`, on some platforms `2` |
-
 - Undefined behavior is a **bug**. Never write it.
 - Unspecified and implementation-defined behavior are **legal**. You use them constantly.
 

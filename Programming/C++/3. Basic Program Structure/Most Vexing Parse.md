@@ -41,7 +41,7 @@ Curly braces **can never** be read as a function declaration, so ambiguity dissa
 
 | Ambiguous              | Unambiguous                                     |
 | ---------------------- | ----------------------------------------------- |
-| `std::string foo();`   | `std::string foo{}; `or just `std::string foo;` |
+| `std::string foo();`   | `std::string foo{};` or just `std::string foo;` |
 | `Doubler d(MyInt(i));` | `Doubler d{MyInt{i}};`                          |
 This is why we write `int x{};` instead of `int x();`
 - The braces `{}` mean always "make an object", never "declare a function"
