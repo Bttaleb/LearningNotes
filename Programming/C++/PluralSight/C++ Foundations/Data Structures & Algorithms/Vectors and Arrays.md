@@ -59,3 +59,19 @@ throws `std::out_of_range` exception
 `std::erase` removes all elements that compare equal to the given value (C++20)
 `std::erase_if` removes all elements that satisfy a given condition (C++20)
 The *destructor* is automatically invoked on the removed elements
+
+### Vector vs. Array
+
+| `std::vector`                                                                               | `std::array`                                                                                       |
+| ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| + feature-rich convenient container<br>+ resizable<br>- some overhead vs raw C-style arrays | + zero-overhead vs raw C-style arrays<br>- NOT resizable<br>- more basic container (less features) |
+Both store elements in **contiguous memory locations**
+
+```cpp
+#include <array>
+std::array<int, 4> a = {11, 23, 33, 44};
+// equivalent to raw C-style array:
+int a[4] = { 11, 23, 33, 44 };
+// we can use array::at, array::operator[], array::size, etc.
+// there is no array::push_back! size is *FIXED*
+```
