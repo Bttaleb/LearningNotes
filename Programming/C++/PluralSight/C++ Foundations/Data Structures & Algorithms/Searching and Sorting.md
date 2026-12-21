@@ -54,3 +54,20 @@ auto it = std::find_if( begin(persons), end(persons),
 						});
 ```
 We can use a lambda to specify the custom predicate
+
+### Searching with the Ranges Library
+Extends and generalizes existing algorithms and iterators using `ranges`
+```cpp
+#include <ranges>
+auto it = std::ranges::find( v, element );
+```
+- no need to specify *begin* and *end*
+
+### Runtime Asymptotic Complexity and Big-O notation
+C++ STL guarantees runtime efficiency
+- the runtime is a measure/estimation of an algorithms efficiency and performance
+`std::find` is guaranteed to be a linear search time O(N), where N is the number of items in our container
+
+### Searching faster with Binary search
+Linear search: O(N)
+Binary search: O(logN) -> for large values of N (1 million elements), we have a *lower* altitude which is faster for searching than linear 
