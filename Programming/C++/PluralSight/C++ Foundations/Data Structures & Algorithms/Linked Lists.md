@@ -23,4 +23,16 @@ head.Next = new Node(2); // new node Value = 2, updated first node's (head) next
 head.Next.Next = new Node(3);
 ```
 
-Node Chains: Singly, Doubly, Sorted
+#### Singly Linked List Node
+```cpp
+template <typename TNode>
+class LinkedListNode
+{
+	public:
+		TNode Value;
+		Node* Next;
+	
+	LinkedListNode(TNode value, LinkedList<TNode> next = nullptr) :
+		Value(value), Next(next) {}
+}
+```
