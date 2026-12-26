@@ -36,3 +36,34 @@ class LinkedListNode
 		Value(value), Next(next) {}
 }
 ```
+
+#### Doubly Linked List
+Provides forward iteration from start to end of list, and reverse iteration from end to start
+- if you can navigate to the previous node, then the list can be iterated forward and backward
+```cpp
+template <typename TNode>
+class DoublyLinkedListNode
+{
+	public:
+		DoublyLinkedListNode<TNode>* Previous;
+		DoublyLinkedListNode<TNode>* Next;
+		TNode Value;
+	
+	DoublyLinkedListNode(DoublyLinkedListNode<TNode>* prev = nullptr, 
+	                     DoublyLinkedListNode<TNode>* next = nullptr,
+	                     TNode value)
+	: Previous(prev), Next(next), Value(value) {}
+};
+```
+
+### Connecting Doubly Linked Nodes Into a list
+```cpp
+Node node1 = new Node(1);
+Node node2 = new Node(2);
+Node node3 = new Node(3);
+
+node1.Next = node2;
+node2.Next = node3;
+node2.Previous = node1;
+node3.Previous = node2;
+```
