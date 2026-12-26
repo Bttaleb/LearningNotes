@@ -186,7 +186,7 @@
   "pluginAutoFetch": false,
   "persistedJumpList": [
     {
-      "filePath": "Programming/C++/PluralSight/C++ Foundations/Data Structures & Algorithms/Algorithms and Data Structures.md",
+      "filePath": "Programming/C++/PluralSight/C++ Foundations/Data Structures & Algorithms/Storing and Accessing Data.md",
       "line": 0,
       "ch": 0
     },
@@ -206,9 +206,37 @@
       "ch": 0
     },
     {
+      "filePath": "Programming/C++/PluralSight/C++ Foundations/Data Structures & Algorithms/Storing and Accessing Data.md",
+      "line": 0,
+      "ch": 0
+    },
+    {
       "filePath": "Programming/C++/PluralSight/C++ Foundations/Data Structures & Algorithms/Algorithms and Data Structures.md",
+      "line": 79,
+      "ch": 0
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/C++ Foundations/Data Structures & Algorithms/Linked Lists.md",
+      "line": 79,
+      "ch": 0
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/C++ Foundations/Data Structures & Algorithms/Untitled.md",
+      "line": 0,
+      "ch": 0
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/C++ Foundations/Data Structures & Algorithms/Storing and Accessing Data.md",
+      "line": 0,
+      "ch": 0
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/C++ Foundations/Data Structures & Algorithms/Linked Lists.md",
       "line": 0,
       "ch": 0
     }
-  ]
+  ],
+  "persistedMarks": [],
+  "harpoonPins": [],
+  "persistedFolds": {}
 }

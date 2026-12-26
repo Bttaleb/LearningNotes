@@ -69,10 +69,11 @@ readings[2] = Gauge.Read();
 What can we consider as an *operation*?
 ```cpp
 // Searching an array of characters for the value 'G'
-
+// Starting at index 0, comparing each array index with the value 'G'
 char[] letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 int index = 0;
 while (letters[index] != 'G') {
 	index++;
 }
+// Regardless of whether the value 'G' was found, our length of the array 'n' defines the maximum number of operations that could have been performed, had we not found the value 'G'
 ```
