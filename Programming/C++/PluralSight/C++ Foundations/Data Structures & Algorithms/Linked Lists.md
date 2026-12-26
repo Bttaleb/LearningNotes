@@ -98,3 +98,32 @@ DoublyLinkedList<int>* ptr = &original;  // Non-owning pointer (use ->, never de
 ref.AddHead(10);
 ptr->AddHead(20);
 ```
+An implementation for `AddHead()` might look like
+```cpp
+void AddHead(T value)
+{
+	// allocate new node
+	DoublyLinkedListNode<T>* adding = new DoublyLinkedListNode(T value, Head, nullptr);
+	
+	if (Head != nullptr) 
+	{
+		Head->Prev = adding; // update previous pointer to new node	
+	}
+	
+	Head = adding; // set head pointer to new node
+	
+	if (Tail == nullptr) // if list was empty (tail is null)
+	{
+		Tail = Head;     // Then Head and Tail are the same
+	}
+	Count++;
+}
+```
+
+### Removing a Node
+- Find Node to delete
+- Remove the found node
+We care about three cases:
+1. Our list is empty
+2. Single Node
+3. Multiple Nodes (if first, remove head; if last, remove tail; nodes between requires connecting two nodes together)
