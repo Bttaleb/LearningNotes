@@ -55,15 +55,46 @@ class DoublyLinkedListNode
 	: Previous(prev), Next(next), Value(value) {}
 };
 ```
-
-### Connecting Doubly Linked Nodes Into a list
+### Connecting Doubly Linked Nodes Into a List
 ```cpp
-Node node1 = new Node(1);
-Node node2 = new Node(2);
-Node node3 = new Node(3);
+// 1. Allocate three separate nodes on the heap
+//    [nullptr <- 1 -> nullptr]   [nullptr <- 2 -> nullptr]   [nullptr <- 3 -> nullptr]
+Node* node1 = new Node(1);
+Node* node2 = new Node(2);
+Node* node3 = new Node(3);
 
-node1.Next = node2;
-node2.Next = node3;
-node2.Previous = node1;
-node3.Previous = node2;
+// 2. Link forward (Next) and backward (Previous) pointers
+//    nullptr <- [1] <-> [2] <-> [3] -> nullptr
+node1->Next = node2;
+node2->Previous = node1;
+
+node2->Next = node3;
+node3->Previous = node2;
+```
+#### Adding Values Using AddHead
+A couple different ways to declare and add elements to our list
+```cpp
+// 1. Stack allocation
+DoublyLinkedList<int> list1;          // default initialization
+DoublyLinkedList<int> list2{};        // Brace / value initialization
+for (int i = 1; i < 5; ++i)
+{
+	ints.AddHead(i);                  // Adding to our list, using dot (.) operator
+}
+
+// 2. Heap Allocation with Raw pointer (new/delete)
+DoublyLinkedList<int>* list3 = new DoublyLinkedList<int>(); // Explicit type
+auto* list4 = new DoublyLinkedList<int>(); // Type deduction (compiler deduces type)
+list3->AddHead(10);                   // Use arrow (->) operator
+
+delete list3;                         // Required to prevent memory leaks!!!
+delete list4;
+
+// 3. Non-Owning Pointer or Reference to an exisiting list
+DoublyLinkedList<int> original;
+
+DoublyLinkedList<int>& ref = original;   // Reference alias (use .)
+DoublyLinkedList<int>* ptr = &original;  // Non-owning pointer (use ->, never delete!)
+ref.AddHead(10);
+ptr->AddHead(20);
 ```
