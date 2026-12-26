@@ -6,5 +6,6 @@
   "templater-obsidian",
   "dataview",
   "omnisearch",
-  "ai-providers"
+  "ai-providers",
+  "vim-motions"
 ]
