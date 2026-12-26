@@ -5,13 +5,22 @@ Each link in the chain is called a **node** and contains two things:
 1. `value` -> whats being stored in our container
 2. `next` -> a reference that refers to the next item in the list
 ```cpp
-class Node {
-	public Node(int value) {
-		this.Value = value;
-		this.Next = null;
+// Creating a Node
+class Node
+{
+	public:
+	int Value;
+	Node* next;
+	
+	Node(int value) {
+		this->Value = value
+		this->Next = nullptr;
 	}
-	public Node Next;
-	public int Value;
 }
+// Connecting a Node to a list
+Node head = new Node(1); // allocate a single Node with Value = 1 || Next = nullptr
+head.Next = new Node(2); // new node Value = 2, updated first node's (head) next member
+head.Next.Next = new Node(3);
 ```
+
 Node Chains: Singly, Doubly, Sorted
