@@ -262,7 +262,12 @@
     },
     {
       "filePath": "Programming/Leet/27. Remove Element.md",
-      "line": 17,
+      "line": 18,
+      "ch": 0
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/C++ Foundations/Data Structures & Algorithms/Searching and Sorting.md",
+      "line": 18,
       "ch": 0
     }
   ],
