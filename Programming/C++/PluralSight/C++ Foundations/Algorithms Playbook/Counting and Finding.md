@@ -57,3 +57,8 @@ To ask the actual question, the STL provides us with
 Each takes a start, an end iterator, and a predicate
 - usually a lambda
 - returns true or false
+
+## Finding
+> Search for the first element with a specific value: `find()`
+> First element meeting a condition: `find_if()` 
+> 
