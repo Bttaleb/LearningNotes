@@ -46,3 +46,14 @@ auto odds = count_if(begin(v), end(v),
 auto odds = std::ranges::count_if(v, 
 					[](auto elem) { return elem % 2 != 0; });
 ```
+
+### Why Count?
+>Sometimes we want to know if **all**, **any**, or **none** of a set of elements are *processed*
+
+To ask the actual question, the STL provides us with
+- `std::all_of()`
+- `std::any_of()`
+- `std::none_of()`
+Each takes a start, an end iterator, and a predicate
+- usually a lambda
+- returns true or false
