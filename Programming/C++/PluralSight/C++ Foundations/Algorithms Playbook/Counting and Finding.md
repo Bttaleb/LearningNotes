@@ -79,12 +79,22 @@ while (it != end(v)) // 'end' is the element after the last one
 }
 ```
 Instead we can use **Range Views**
+- setup a filter, and loop through the filtered view
 ```cpp
 auto odds = v |
 std::ranges::views::filter(
 	[](auto elem) { return elem % 2 != 0; });
-for (auto& elem : odds)
+for (auto& elem : odds) // 'odds' loops through the entire view
 {
 	//process in some way
 }
 ```
+> The view will filter the collection down to only elements that return `true` from this condition
+
+
+| Design Aspect  | Manual `while` + `find_if`                                                                                                      | Range View(`views::filter`)                                                                                     |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Bug Surface    | High - forgetting `++it` causes an infinite loop, and forgetting `if (it != end(v))` dereferences `end(v)` (undefined behavior) | Low - iteration and end-of-range checks are handled automatically by range-based `for` loop                     |
+| Readability    | Imperative ("how" to step through memory with iterators and nested checks)                                                      | Declarative ("what" you want: filter `v` for odd numbers, then process each one)                                |
+| Memory & speed | Zero extra allocations, but boilerplate heavy                                                                                   | Also **zero extra allocations** - views are *lazy* (doesn't copy elements into new vector; evaluate on the fly) |
+| Composability  | Hard to extend - adding a second condition or transformation required nested logic or temp. variables                           | Easy to chain with                                                                                              |
