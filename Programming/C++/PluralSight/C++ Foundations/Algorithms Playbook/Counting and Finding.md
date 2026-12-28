@@ -61,4 +61,20 @@ Each takes a start, an end iterator, and a predicate
 ## Finding
 > Search for the first element with a specific value: `find()`
 > First element meeting a condition: `find_if()` 
-> 
+> Returns an iterator: if `end` is returned (element after the last element in the array), then it wasn't found; otherwise, dereference the iterator to do something it it
+
+What if we didn't *just* want to find the first element in a collection that meets some particular condition? Or, repeatedly find elements and do something to them
+
+We might use an algorithm like this which may be prone to bugs
+```cpp
+auto it = begin(v);
+while (it != end(v)) // 'end' is the element after the last one
+{
+	it = find_it(it, end(v), [](auto elem) { return elem % 2 != 0; });
+	if (it != end(v))
+	{
+		//process in some way
+		++it;	
+	}
+}
+```
