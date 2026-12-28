@@ -98,3 +98,37 @@ for (auto& elem : odds) // 'odds' loops through the entire view
 | Readability    | Imperative ("how" to step through memory with iterators and nested checks)                                                      | Declarative ("what" you want: filter `v` for odd numbers, then process each one)                                |
 | Memory & speed | Zero extra allocations, but boilerplate heavy                                                                                   | Also **zero extra allocations** - views are *lazy* (doesn't copy elements into new vector; evaluate on the fly) |
 | Composability  | Hard to extend - adding a second condition or transformation required nested logic or temp. variables                           | Easy to chain with                                                                                              |
+## Variations on Finding
+- `find_if_not` - finds things that don't meet the predicate
+- `find_first_of` - don't have a rule like "it's an odd number", but you also don't have a single value (set up pair of iterators of values willing to accept)
+- `search` - looks for subsequence, you want to find a series of values in order (you get back an iterator to the first element of the first occurrence of the subsequence)
+- `find_end` - does the same thing as `search`, but gives back an iterator to the first element of the **last** occurrence of the subsequence
+- `search_n` - looks for consecutive instances, either of a value, or elements that satisfy a predicate, or elements that don't satisfy a predicate
+- `adjacent_find` - finds consecutive instances that have the same value
+
+### Reverse Iterators
+```cpp
+// you have some collection v
+auto two = find( begin(v), end(v), 2 ); // <- finds first element w value 2 (start at beginning)
+auto rtwo = find( rbegin(v), rend(v), 2 ); // <- finds last element w value 2 (start at end)
+```
+> same function call, only difference being the iterator
+* **`rbegin()`** points directly to the **last element** (`7`).
+* **`rend()`** points **one before the first element** (past the left boundary).
+
+```text
+       begin                               rbegin
+         │                                   │
+         ▼                                   ▼
+┌─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┐
+│     │  1  │  2  │  3  │  4  │  5  │  6  │  7  │     │
+└─────┴─────┴─────┴─────┴─────┴─────┴─────┴─────┴─────┘
+  ▲                                                ▲
+  │                                                │
+ rend                                             end
+```
+
+#### Key Rules
+* **Advancing (`++rit`) moves left:** Incrementing a reverse iterator (`++rit`) steps backward through the container (`7 → 6 → 5 ... → 1`).
+* **Never dereference `rend()` or `end()`:** Both gray outer boxes are sentinel positions outside the container's valid elements.
+* **Converting to a regular iterator:** `rit.base()` returns a forward iterator pointing **one position to the right** of the element `rit` refers to (e.g., `rbegin().base() == end()`).
