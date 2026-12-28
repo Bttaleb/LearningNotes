@@ -70,11 +70,21 @@ We might use an algorithm like this which may be prone to bugs
 auto it = begin(v);
 while (it != end(v)) // 'end' is the element after the last one
 {
-	it = find_it(it, end(v), [](auto elem) { return elem % 2 != 0; });
-	if (it != end(v))
+	it = find_if(it, end(v), [](auto elem) { return elem % 2 != 0; });
+	if (it != end(v)) // make sure to check it's not end FIRST
 	{
 		//process in some way
 		++it;	
 	}
+}
+```
+Instead we can use **Range Views**
+```cpp
+auto odds = v |
+std::ranges::views::filter(
+	[](auto elem) { return elem % 2 != 0; });
+for (auto& elem : odds)
+{
+	//process in some way
 }
 ```
