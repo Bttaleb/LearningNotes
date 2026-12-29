@@ -128,7 +128,9 @@ auto rtwo = find( rbegin(v), rend(v), 2 ); // <- finds last element w value 2 (s
  rend                                             end
 ```
 
-#### Key Rules
+#### Key Rules 
 * **Advancing (`++rit`) moves left:** Incrementing a reverse iterator (`++rit`) steps backward through the container (`7 → 6 → 5 ... → 1`).
 * **Never dereference `rend()` or `end()`:** Both gray outer boxes are sentinel positions outside the container's valid elements.
 * **Converting to a regular iterator:** `rit.base()` returns a forward iterator pointing **one position to the right** of the element `rit` refers to (e.g., `rbegin().base() == end()`).
+
+## Iterator Arithmetic
