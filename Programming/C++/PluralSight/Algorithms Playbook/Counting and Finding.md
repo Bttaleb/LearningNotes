@@ -133,4 +133,14 @@ auto rtwo = find( rbegin(v), rend(v), 2 ); // <- finds last element w value 2 (s
 * **Never dereference `rend()` or `end()`:** Both gray outer boxes are sentinel positions outside the container's valid elements.
 * **Converting to a regular iterator:** `rit.base()` returns a forward iterator pointing **one position to the right** of the element `rit` refers to (e.g., `rbegin().base() == end()`).
 
-## Iterator Arithmetic
+## Removing Elements
+- `remove()` - takes things our based on a value
+- `remove_if()` - takes things out based on a lambda (true or false)
+> When this is done on a vector, **un-removed** elements get copied towards the beginning of the collection. Meanwhile, old copies may be left at the end of the collection *unchanged*
+
+Both functions return an **iterator** - our logical end, or *stopping boundary* for a specific subrange
+
+*Under the hood*:
+> Algorithms can't resize containers, since `remove` and `remove_if` only receive iterators and not the vector themselves, they have no way of shrinking the container's `.size()` or free memory
+
+Instead of deleting, they'll shift the new elements forwa
