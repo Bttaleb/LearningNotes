@@ -186,27 +186,7 @@
   "pluginAutoFetch": false,
   "persistedJumpList": [
     {
-      "filePath": "Programming/C++/PluralSight/C++ Foundations/Data Structures & Algorithms/Storing and Accessing Data.md",
-      "line": 0,
-      "ch": 0
-    },
-    {
-      "filePath": "Programming/C++/PluralSight/C++ Foundations/Data Structures & Algorithms/Stack and Queues.md",
-      "line": 2,
-      "ch": 24
-    },
-    {
       "filePath": "Programming/C++/6. Intro to Data Types/6.3 Signed vs. Unsigned Integers.md",
-      "line": 0,
-      "ch": 0
-    },
-    {
-      "filePath": "Programming/C++/PluralSight/C++ Foundations/Data Structures & Algorithms/Vectors and Arrays.md",
-      "line": 0,
-      "ch": 0
-    },
-    {
-      "filePath": "Programming/C++/PluralSight/C++ Foundations/Data Structures & Algorithms/Storing and Accessing Data.md",
       "line": 0,
       "ch": 0
     },
@@ -216,34 +196,9 @@
       "ch": 0
     },
     {
-      "filePath": "Programming/C++/PluralSight/C++ Foundations/Data Structures & Algorithms/Linked Lists.md",
-      "line": 79,
-      "ch": 0
-    },
-    {
-      "filePath": "Programming/C++/PluralSight/C++ Foundations/Algorithms Playbook/Recognizing Algorithms.md",
-      "line": 0,
-      "ch": 0
-    },
-    {
-      "filePath": "Programming/C++/PluralSight/C++ Foundations/Data Structures & Algorithms/Storing and Accessing Data.md",
-      "line": 0,
-      "ch": 0
-    },
-    {
-      "filePath": "Programming/C++/PluralSight/C++ Foundations/Data Structures & Algorithms/Linked Lists.md",
-      "line": 98,
-      "ch": 17
-    },
-    {
       "filePath": "Programming/Projects/ticktrade/Phase 1.md",
       "line": 9,
       "ch": 0
-    },
-    {
-      "filePath": "Programming/C++/PluralSight/C++ Foundations/Data Structures & Algorithms/Linked Lists.md",
-      "line": 128,
-      "ch": 116
     },
     {
       "filePath": "Programming/Leet/14. Longest Common Prefix.md",
@@ -266,17 +221,7 @@
       "ch": 0
     },
     {
-      "filePath": "Programming/C++/PluralSight/C++ Foundations/Data Structures & Algorithms/Searching and Sorting.md",
-      "line": 9,
-      "ch": 94
-    },
-    {
       "filePath": "Programming/Leet/27. Remove Element.md",
-      "line": 18,
-      "ch": 0
-    },
-    {
-      "filePath": "Programming/C++/PluralSight/C++ Foundations/Algorithms Playbook/Recognizing Algorithms.md",
       "line": 18,
       "ch": 0
     },
@@ -286,37 +231,7 @@
       "ch": 0
     },
     {
-      "filePath": "Programming/C++/PluralSight/C++ Foundations/Data Structures & Algorithms/Searching and Sorting.md",
-      "line": 7,
-      "ch": 78
-    },
-    {
-      "filePath": "Programming/C++/PluralSight/C++ Foundations/Data Structures & Algorithms/Stack and Queues.md",
-      "line": 2,
-      "ch": 24
-    },
-    {
-      "filePath": "Programming/C++/PluralSight/C++ Foundations/Data Structures & Algorithms/Storing and Accessing Data.md",
-      "line": 0,
-      "ch": 0
-    },
-    {
-      "filePath": "Programming/C++/PluralSight/C++ Foundations/Data Structures & Algorithms/Linked Lists.md",
-      "line": 128,
-      "ch": 116
-    },
-    {
-      "filePath": "Programming/C++/PluralSight/C++ Foundations/Algorithms Playbook/Recognizing Algorithms.md",
-      "line": 0,
-      "ch": 0
-    },
-    {
       "filePath": "Programming/C++/PluralSight/C++ Foundations/Data Structures & Algorithms/Recognizing Algorithms.md",
-      "line": 34,
-      "ch": 0
-    },
-    {
-      "filePath": "Programming/C++/PluralSight/C++ Foundations/Algorithms Playbook/Counting and Finding.md",
       "line": 34,
       "ch": 0
     },
@@ -324,16 +239,6 @@
       "filePath": "Programming/C++/PluralSight/C++ Foundations/Algorithms Playbook/Untitled.md",
       "line": 0,
       "ch": 0
-    },
-    {
-      "filePath": "Programming/C++/PluralSight/C++ Foundations/Data Structures & Algorithms/Searching and Sorting.md",
-      "line": 44,
-      "ch": 36
-    },
-    {
-      "filePath": "Programming/C++/PluralSight/C++ Foundations/Algorithms Playbook/Counting and Finding.md",
-      "line": 44,
-      "ch": 36
     }
   ],
   "persistedMarks": [],
