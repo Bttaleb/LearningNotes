@@ -362,8 +362,33 @@
     },
     {
       "filePath": "Programming/C++/PluralSight/Memory management/Pass by Value vs Reference.md",
+      "line": 20,
+      "ch": 3
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/Memory management/Reference & Pointer Members.md",
       "line": 8,
       "ch": 0
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/Memory management/Memory Management Lab.md",
+      "line": 7,
+      "ch": 0
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/Memory management/Reference & Pointer Members.md",
+      "line": 8,
+      "ch": 0
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/Memory management/Pass by Value vs Reference.md",
+      "line": 20,
+      "ch": 3
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/Data Structures & Algorithms/Overloading Operators.md",
+      "line": 20,
+      "ch": 3
     }
   ],
   "persistedMarks": [],
