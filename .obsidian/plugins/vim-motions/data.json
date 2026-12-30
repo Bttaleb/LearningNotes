@@ -292,8 +292,78 @@
     },
     {
       "filePath": "Programming/C++/C++ Practice Set 1.md",
+      "line": 303,
+      "ch": 0
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/Data Structures & Algorithms/Overloading Operators.md",
+      "line": 6,
+      "ch": 3
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/Data Structures & Algorithms/Vectors and Arrays.md",
+      "line": 0,
+      "ch": 0
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/Data Structures & Algorithms/Storing and Accessing Data.md",
+      "line": 29,
+      "ch": 80
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/Algorithms Playbook/Recognizing Algorithms.md",
+      "line": 0,
+      "ch": 0
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/Algorithms Playbook/Counting and Finding.md",
+      "line": 125,
+      "ch": 51
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/Data Structures & Algorithms/Overloading Operators.md",
+      "line": 5,
+      "ch": 35
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/Algorithms Playbook/Counting and Finding.md",
+      "line": 121,
+      "ch": 45
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/Data Structures & Algorithms/Overloading Operators.md",
+      "line": 38,
+      "ch": 31
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/Memory management/Memory Management Lab.md",
+      "line": 7,
+      "ch": 0
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/Memory management/Reference & Pointer Members.md",
+      "line": 8,
+      "ch": 0
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/Memory management/Memory Management.md",
       "line": 184,
       "ch": 15
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/Memory management/Memory Management Lab.md",
+      "line": 7,
+      "ch": 0
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/Memory management/Reference & Pointer Members.md",
+      "line": 8,
+      "ch": 0
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/Memory management/Pass by Value vs Reference.md",
+      "line": 8,
+      "ch": 0
     }
   ],
   "persistedMarks": [],
