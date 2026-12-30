@@ -57,14 +57,22 @@ This is **move semantics**: transfer ownership of the memory instead of duplicat
 | Cost | O(n) | O(1) |
 | Source afterwards | unchanged | empty, in our `IntArray` |
 
+
 ## Move Constructor `IntArray(IntArray&& source)`
 ```cpp
+			   // ▼ R-Value Reference; temp object: can safely <<steal>> the data
 IntArray(IntArray&& source) noexcept
 {
-	swap(*this, source); // same swap, no copy!
+	// transger ownership (steal data) from source
+	m_ptr_ = source.m_ptr_
+	m_size = source.m_size_
+	
+	// clear source
+	source.m_ptr_ = nullptr;
+	source.m_size = 0;
 }
 ```
-`*this` starts out empty (`nullptr`, `0`), so after the swap `source` is left empty and safe to destroy
+
 
 ## Subscript Operator Overloading `operator[]`
 
