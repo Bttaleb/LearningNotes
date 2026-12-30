@@ -282,8 +282,18 @@
     },
     {
       "filePath": "books/C Programming/Chapters/Ch05 - Selection Statements.md",
-      "line": 29,
-      "ch": 80
+      "line": 341,
+      "ch": 3
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/Memory management/Memory Management.md",
+      "line": 184,
+      "ch": 15
+    },
+    {
+      "filePath": "Programming/C++/C++ Practice Set 1.md",
+      "line": 184,
+      "ch": 15
     }
   ],
   "persistedMarks": [],
