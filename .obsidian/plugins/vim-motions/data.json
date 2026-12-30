@@ -387,8 +387,18 @@
     },
     {
       "filePath": "Programming/C++/PluralSight/Data Structures & Algorithms/Overloading Operators.md",
-      "line": 20,
-      "ch": 3
+      "line": 71,
+      "ch": 19
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/Memory management/Memory Management.md",
+      "line": 184,
+      "ch": 15
+    },
+    {
+      "filePath": "Programming/C++/PluralSight/Memory management/Memory Management Lab.md",
+      "line": 0,
+      "ch": 0
     }
   ],
   "persistedMarks": [],
